@@ -36,12 +36,37 @@
     var setMenu = function (open) {
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       navLinks.classList.toggle('open', open);
+      if (bar) bar.classList.toggle('menu-open', open);
+      document.body.style.overflow = open && window.innerWidth <= 860 ? 'hidden' : '';
     };
     menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
     navLinks.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     document.addEventListener('click', function (e) { if (!e.target.closest('.site-nav')) setMenu(false); });
   }
+
+  // Threshold intro: lift the curtain when it has played, or at once on skip/click/key
+  if (root.classList.contains('intro')) {
+    var th = document.querySelector('.threshold');
+    var done = function () { root.classList.add('intro-done'); };
+    var skip = function () { if (!root.classList.contains('intro-done')) { root.classList.add('intro-skip'); setTimeout(done, 600); } };
+    if (th) {
+      th.addEventListener('animationend', function (e) { if (e.target === th) done(); });
+      th.addEventListener('click', skip);
+    }
+    document.addEventListener('keydown', skip, { once: true });
+    setTimeout(done, 3400); // safety net
+  }
+
+  // The three big doors in Contact: go to the doors and light the one chosen
+  document.querySelectorAll('[data-call]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = document.querySelector('.pdoor[data-door="' + a.getAttribute('data-call') + '"]');
+      if (!d) return;
+      d.classList.add('called');
+      setTimeout(function () { d.classList.remove('called'); }, 2400);
+    });
+  });
 
   // Links to the form put the cursor in the first question
   document.querySelectorAll('a[href="#brief"]').forEach(function (a) {

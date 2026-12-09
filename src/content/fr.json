@@ -247,5 +247,21 @@
   "player.prev": "Précédent",
   "player.next": "Suivant",
   "player.play": "Lecture",
-  "player.pause": "Pause"
+  "player.pause": "Pause",
+  "intro.here": "Je suis là",
+  "intro.skip": "Passer",
+  "faq.eyebrow": "Questions",
+  "faq.title": "Avant notre échange",
+  "faq.q1": "Faut-il être à l'aise avec la technologie ?",
+  "faq.a1": "Non. Tout est expliqué simplement et mis en pratique sur vos propres tâches : e-mails, devis, réservations. Si vous savez écrire un e-mail, vous saurez le faire.",
+  "faq.q2": "Pourquoi Claude ?",
+  "faq.a2": "Claude est l'assistant d'IA que j'utilise chaque jour et que je connais en profondeur. Il excelle dans la rédaction, la lecture de documents et le suivi de consignes, soit l'essentiel de l'administratif d'une petite entreprise. Si votre équipe utilise déjà un autre outil, dites-le-moi et nous l'étudierons ensemble. Táménso est indépendante et n'est pas affiliée à Anthropic.",
+  "faq.q3": "Tout se fait-il en ligne ?",
+  "faq.a3": "Oui. Les séances ont lieu en visio, où que se trouve votre entreprise. Je travaille en français, en italien et en anglais.",
+  "faq.q4": "Que se passe-t-il après les quatre mois ?",
+  "faq.a4": "Vous êtes autonome. Vous gardez les guides écrits et les modèles, et nous faisons un point pour corriger ce qui ne fonctionne pas. Si vous souhaitez ensuite autre chose, nous pourrons le prévoir ensemble.",
+  "faq.q5": "Combien cela coûte-t-il ?",
+  "faq.a5": "Cela dépend des portes que vous choisissez. Envoyez-moi votre parcours et quelques lignes sur votre activité : je vous réponds avec une proposition claire sous deux jours ouvrés. Quelques places pilotes sont ouvertes à tarif réduit, en échange d'une étude de cas sincère.",
+  "faq.q6": "Et mes données ? Et l'AI Act ?",
+  "faq.a6": "Votre assistant est configuré dans votre propre compte : vous gardez la maîtrise de vos informations et des accès. Nous voyons ensemble ce qu'il ne faut pas partager et comment vérifier les résultats. Les séances aident votre équipe à acquérir la maîtrise de l'IA demandée par l'AI Act ; elles ne valent pas certificat de conformité."
 }

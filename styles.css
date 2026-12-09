@@ -955,3 +955,124 @@ body.pl-open .float-cta { display: none !important; }
 .player.is-video .pl-stage { padding: 0; aspect-ratio: 16 / 9; max-height: none; background: #000; display: block; }
 .player.is-video .pl-stage::after { display: none; }
 .pl-video { display: block; width: 100%; height: 100%; border-radius: 18px; background: #000; }
+
+/* ================= v2.2 · THRESHOLD ================= */
+
+/* T1 · the threshold: first visit per session, the door lights and the curtain lifts */
+.threshold { display: none; }
+.intro .threshold {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center; align-content: center; gap: 1.6rem;
+  background: radial-gradient(ellipse 40% 45% at 50% 46%, #3A2410 0%, transparent 70%), var(--night);
+  color: var(--cream);
+  animation: th-lift .9s cubic-bezier(.76, 0, .24, 1) 2.1s forwards;
+}
+.intro body { overflow: hidden; }
+.intro.intro-done body { overflow: auto; }
+.th-mark { width: 64px; height: 84px; color: #CDBB98; opacity: 0; filter: drop-shadow(0 0 0 #F2CB8E00); animation: th-door 1.1s ease .1s forwards; }
+.th-words { position: relative; display: grid; font-family: var(--display); font-size: clamp(1.6rem, 4.5vw, 2.6rem); letter-spacing: .04em; text-align: center; }
+.th-words span { grid-area: 1 / 1; opacity: 0; }
+.th-irish { animation: th-in .7s ease .45s forwards, th-out .45s ease 1.35s forwards; }
+.th-here { color: var(--glow); animation: th-in .7s ease 1.55s forwards; }
+.th-skip {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  background: none; border: 0; color: #A89878; font: inherit; font-size: .8rem; letter-spacing: .06em; cursor: pointer; padding: .6rem 1rem;
+}
+.th-skip:hover { color: var(--cream); }
+.intro-skip .threshold { animation: th-lift .6s cubic-bezier(.76, 0, .24, 1) forwards; }
+@keyframes th-door { 60% { opacity: 1; } to { opacity: 1; color: var(--glow); filter: drop-shadow(0 0 22px #F2CB8Eaa); } }
+@keyframes th-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes th-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes th-lift { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* T2 · language band: the name's meaning in the languages Táménso works in */
+.band { overflow: hidden; background: var(--night); color: #CDBB98; border-top: 1px solid #F2CB8E1f; padding: 1.1rem 0; }
+.band-track { display: flex; width: max-content; animation: band 48s linear infinite; }
+.band:hover .band-track { animation-play-state: paused; }
+.band-set { display: flex; align-items: center; flex: none; }
+.band-set span { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 2rem); white-space: nowrap; padding: 0 1.6rem; }
+.band-set span:nth-child(4n+1) { color: var(--glow); }
+.band-mark { width: 14px; height: 18px; color: #9A4A26; flex: none; }
+@keyframes band { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .band-track { animation: none; } }
+
+/* T3 · questions */
+.faq { max-width: 52rem; margin: 0 auto; padding: clamp(4rem, 8vw, 6rem) var(--pad); }
+.faq-head { margin-bottom: 2.2rem; }
+.faq-head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.faq-list { border-top: 1px solid var(--line); }
+.qa { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.qa summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.35rem 0; font-family: var(--display); font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.35;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary:hover span { color: var(--rust); }
+.qa summary i { position: relative; flex: none; width: 14px; height: 14px; }
+.qa summary i::before, .qa summary i::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 1.5px; background: var(--rust); transition: transform .35s ease; }
+.qa summary i::after { transform: rotate(90deg); }
+.qa[open] summary i::after { transform: rotate(0); }
+.qa-a p { font-weight: 300; line-height: 1.75; color: var(--ink-2); max-width: 62ch; padding: 0 0 1.5rem; }
+.qa::details-content { height: 0; overflow: hidden; transition: height .4s ease, content-visibility .4s allow-discrete; }
+.qa[open]::details-content { height: auto; }
+@media (prefers-reduced-motion: reduce) { .qa::details-content { transition: none; } }
+
+/* T4 · contact: three doors as big links */
+.bigdoors { margin: 2.6rem auto 0; max-width: 46rem; text-align: left; border-top: 1px solid #F4ECDC26; }
+.bigdoors a {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.3rem .2rem; border-bottom: 1px solid #F4ECDC26;
+  font-family: var(--display); font-size: clamp(1.5rem, 4.2vw, 2.6rem); line-height: 1.15;
+  text-decoration: none; color: var(--cream);
+  transition: color .3s ease, padding .35s ease;
+}
+.bigdoors i { position: relative; flex: none; width: 34px; height: 44px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 999px 999px 0 0; opacity: .5; transition: opacity .3s ease; }
+.bigdoors i::after { content: ""; position: absolute; inset: 5px 5px 0; border-radius: 999px 999px 0 0; background: linear-gradient(var(--glow), var(--amber)); transform: scaleY(0); transform-origin: bottom; transition: transform .4s ease; }
+.bigdoors a:hover, .bigdoors a:focus-visible { color: var(--glow); padding-left: .8rem; }
+.bigdoors a:hover i, .bigdoors a:focus-visible i { opacity: 1; }
+.bigdoors a:hover i::after, .bigdoors a:focus-visible i::after { transform: none; }
+.contact .or { margin-top: 2.4rem; }
+.pdoor.called .arch-frame { box-shadow: 0 0 0 3px var(--glow), 0 0 40px #F2CB8E99; transition: box-shadow .4s ease; }
+@media (prefers-reduced-motion: reduce) { .bigdoors a, .bigdoors i::after { transition: none; } }
+
+/* T5 · phone menu: layers of rust and amber, then the night panel, then the rooms one by one */
+.menu-layers { display: none; }
+@media (max-width: 860px) {
+  .site-nav.menu-open { backdrop-filter: none; background: transparent; color: var(--cream); border-bottom-color: transparent; }
+  .site-nav.menu-open .langs a { color: #CDBB98; }
+  .site-nav.menu-open .langs a[aria-current="page"] { color: var(--cream); background: #F4ECDC1f; }
+  .site-nav .word, .menu-btn, .langs { position: relative; z-index: 3; }
+  .menu-layers { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .menu-layers i { position: absolute; inset: 0; transform: translateX(100%); transition: transform .5s cubic-bezier(.76, 0, .24, 1); }
+  .menu-layers i:first-child { background: var(--rust); }
+  .menu-layers i:last-child { background: var(--amber); transition-delay: .06s; }
+  .menu-open .menu-layers i { transform: none; }
+  .menu-open .menu-layers i:first-child { transition-delay: 0s; }
+  .menu-open .menu-layers i:last-child { transition-delay: .07s; }
+  .nav-links {
+    position: fixed; inset: 0; z-index: 2; left: 0; right: 0; top: 0;
+    border-radius: 0; padding: 6.5rem var(--pad) 2rem; justify-content: flex-start;
+    background: var(--night); opacity: 1; transform: translateX(100%); pointer-events: none;
+    transition: transform .55s cubic-bezier(.76, 0, .24, 1);
+    counter-reset: room; box-shadow: none;
+  }
+  .nav-links.open { transform: none; transition-delay: .14s; pointer-events: auto; }
+  .nav-links a {
+    font-family: var(--display); font-size: clamp(2rem, 9vw, 2.8rem) !important; line-height: 1.1;
+    padding: .7rem 0 !important; border-radius: 0 !important; border-bottom: 1px solid #F4ECDC1a !important;
+    opacity: 0; transform: translateY(26px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+    display: flex !important; align-items: baseline; gap: 1rem;
+  }
+  .nav-links a:hover { background: none !important; color: var(--glow); }
+  .nav-links .nav-cta { background: none !important; color: var(--glow) !important; margin-top: 0 !important; text-align: left !important; }
+  .nav-links.open a { opacity: 1; transform: none; }
+  .nav-links.open a:nth-child(1) { transition-delay: .32s; }
+  .nav-links.open a:nth-child(2) { transition-delay: .39s; }
+  .nav-links.open a:nth-child(3) { transition-delay: .46s; }
+  .nav-links.open a:nth-child(4) { transition-delay: .53s; }
+  .nav-links.open a:nth-child(5) { transition-delay: .60s; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .menu-layers i, .nav-links, .nav-links a { transition: none !important; }
+}

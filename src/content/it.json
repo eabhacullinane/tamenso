@@ -247,5 +247,21 @@
   "player.prev": "Indietro",
   "player.next": "Avanti",
   "player.play": "Riproduci",
-  "player.pause": "Pausa"
+  "player.pause": "Pausa",
+  "intro.here": "Sono qui",
+  "intro.skip": "Salta",
+  "faq.eyebrow": "Domande",
+  "faq.title": "Prima di sentirci",
+  "faq.q1": "Devo essere esperto di tecnologia?",
+  "faq.a1": "No. Ti spiego tutto con parole semplici e ci esercitiamo sulle tue attività reali: email, preventivi, prenotazioni. Se sai scrivere un'email, puoi farlo.",
+  "faq.q2": "Perché Claude?",
+  "faq.a2": "Claude è l'assistente di intelligenza artificiale che uso ogni giorno e conosco a fondo. È bravo a scrivere, a leggere documenti e a seguire istruzioni, cioè gran parte del lavoro amministrativo di una piccola impresa. Se il tuo team usa già un altro strumento, dimmelo e lo valutiamo insieme. Táménso è indipendente e non è affiliata ad Anthropic.",
+  "faq.q3": "Si fa tutto online?",
+  "faq.a3": "Sì. Le sessioni si svolgono in videochiamata, quindi funziona ovunque si trovi la tua attività. Lavoro in italiano, francese e inglese.",
+  "faq.q4": "Cosa succede dopo i quattro mesi?",
+  "faq.a4": "Lo gestisci in autonomia. Tieni le guide scritte e i modelli, e facciamo una call di verifica per sistemare ciò che non funziona. Se in seguito ti servirà qualcosa di nuovo, possiamo pianificarlo insieme.",
+  "faq.q5": "Quanto costa?",
+  "faq.a5": "Dipende dalle porte che scegli. Inviami il tuo percorso e qualche riga sulla tua attività: ti rispondo con una proposta chiara entro due giorni lavorativi. Sono disponibili alcuni posti pilota a tariffa ridotta, in cambio di un caso studio sincero.",
+  "faq.q6": "E i miei dati? E l'AI Act?",
+  "faq.a6": "L'assistente viene configurato nel tuo account, così mantieni il controllo delle tue informazioni e degli accessi. Vediamo insieme cosa non condividere e come verificare i risultati. Le sessioni aiutano il tuo team a sviluppare l'alfabetizzazione in materia di IA richiesta dall'AI Act; non sono una certificazione di conformità."
 }

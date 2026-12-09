@@ -19,6 +19,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<script>try{if(!sessionStorage.getItem('tamenso-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('tamenso-intro','1')}}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,11 +39,17 @@
   <radialGradient id="g-door" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#F6D7A2"/><stop offset=".45" stop-color="#D99A52"/><stop offset="1" stop-color="#9A4A26"/></radialGradient>
   <symbol id="mark" viewBox="0 0 100 130"><path d="M8 126V50a42 42 0 0 1 84 0v76" fill="none" stroke="currentColor" stroke-width="5"/><path d="M26 126V60a24 24 0 0 1 48 0v66z" fill="url(#g-door)"/><path d="M2 126h96" stroke="currentColor" stroke-width="5"/></symbol>
 </defs></svg>
+<div class="threshold" aria-hidden="true">
+  <svg class="th-mark"><use href="#mark"/></svg>
+  <p class="th-words"><span class="th-irish">Tá mé anseo</span><span class="th-here">I am here</span></p>
+  <button type="button" class="th-skip" tabindex="-1">Skip</button>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-nav" id="top">
   <a class="word" href="/" aria-label="Táménso"><svg class="word-mark" aria-hidden="true"><use href="#mark"/></svg>Táménso</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+  <span class="menu-layers" aria-hidden="true"><i></i><i></i></span>
   <nav class="nav-links" id="nav-links" aria-label="Main">
     <a href="#rooms">What I do</a>
     <a href="#offer">Your path</a>
@@ -83,6 +90,9 @@
     </div>
     <a class="scroll-cue" href="#rooms" aria-label="What I do"><span></span></a>
   </section>
+
+  <!-- ============ LANGUAGE BAND ============ -->
+  <div class="band" aria-hidden="true"><div class="band-track"><div class="band-set"><span>Tá mé anseo</span><svg class="band-mark"><use href="#mark"/></svg><span>I am here</span><svg class="band-mark"><use href="#mark"/></svg><span>Sono qui</span><svg class="band-mark"><use href="#mark"/></svg><span>Je suis là</span><svg class="band-mark"><use href="#mark"/></svg></div><div class="band-set"><span>Tá mé anseo</span><svg class="band-mark"><use href="#mark"/></svg><span>I am here</span><svg class="band-mark"><use href="#mark"/></svg><span>Sono qui</span><svg class="band-mark"><use href="#mark"/></svg><span>Je suis là</span><svg class="band-mark"><use href="#mark"/></svg></div></div></div>
 
   <!-- ============ WHY NOW ============ -->
   <section class="why" aria-labelledby="why-h">
@@ -392,13 +402,33 @@
     </div>
   </section>
 
+  <!-- ============ FAQ ============ -->
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="faq-head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h">Before we talk</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="qa"><summary><span>Do I need to be good with technology?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>No. Everything is explained in plain language and practised on your own tasks: your emails, quotes and bookings. If you can write an email, you can do this.</p></div></details>
+      <details class="qa"><summary><span>Why Claude?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Claude is the AI assistant I use every day and know in depth. It is good at writing, reading documents and following instructions, which covers most of a small business&#x27;s admin. If your team already uses another tool, tell me and we&#x27;ll look at it together. Táménso is independent and not affiliated with Anthropic.</p></div></details>
+      <details class="qa"><summary><span>Is everything online?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. Sessions happen by video call, so it works wherever your business is. I work in Italian, French and English.</p></div></details>
+      <details class="qa"><summary><span>What happens after the four months?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>You run it on your own. You keep the written guides and templates, and we have one check-in call to fix what isn&#x27;t working. If you later want something new, we can plan it together.</p></div></details>
+      <details class="qa"><summary><span>How much does it cost?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>It depends on the doors you choose. Send me your path and a few lines about your business, and I&#x27;ll reply with a clear proposal within two working days. A few pilot places are open at a reduced rate, in exchange for an honest case study.</p></div></details>
+      <details class="qa"><summary><span>What about my data and the AI Act?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Your assistant is set up in your own account, so you keep control of your information and of who has access. We go through what not to share and how to check results. The sessions help your team build the AI literacy the AI Act asks for; they are not a compliance certificate.</p></div></details>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="contact-inner reveal">
       <p class="eyebrow light">Contact</p>
       <h2 id="contact-h">Let&#x27;s start with a conversation</h2>
       <p>Tell me what your team does each week and what takes too long. We&#x27;ll start with a short online call. I reply within two working days.</p>
-      <div class="ctas center"><a class="btn btn-glow" href="#offer">Choose your path</a></div>
+      <nav class="bigdoors" aria-label="Choose your door. Combine the rooms.">
+        <a href="#offer" data-call="a"><span>I&#x27;m new to Claude</span><i aria-hidden="true"></i></a>
+        <a href="#offer" data-call="b"><span>I already use Claude</span><i aria-hidden="true"></i></a>
+        <a href="#offer" data-call="c"><span>I want to grow my business</span><i aria-hidden="true"></i></a>
+      </nav>
       <p class="or">or write to me directly</p>
       <a class="mail" href="mailto:eabha@tamenso.com?subject=Hello%20T%C3%A1m%C3%A9nso">eabha@tamenso.com</a>
     </div>
