@@ -248,8 +248,6 @@
   "player.next": "Next",
   "player.play": "Play",
   "player.pause": "Pause",
-  "intro.here": "I am here",
-  "intro.skip": "Skip",
   "faq.eyebrow": "Questions",
   "faq.title": "Before we talk",
   "faq.q1": "Do I need to be good with technology?",
@@ -263,5 +261,6 @@
   "faq.q5": "How much does it cost?",
   "faq.a5": "It depends on the doors you choose. Send me your path and a few lines about your business, and I'll reply with a clear proposal within two working days. A few pilot places are open at a reduced rate, in exchange for an honest case study.",
   "faq.q6": "What about my data and the AI Act?",
-  "faq.a6": "Your assistant is set up in your own account, so you keep control of your information and of who has access. We go through what not to share and how to check results. The sessions help your team build the AI literacy the AI Act asks for; they are not a compliance certificate."
+  "faq.a6": "Your assistant is set up in your own account, so you keep control of your information and of who has access. We go through what not to share and how to check results. The sessions help your team build the AI literacy the AI Act asks for; they are not a compliance certificate.",
+  "intro.enter": "Open the door"
 }

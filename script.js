@@ -45,17 +45,26 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('.site-nav')) setMenu(false); });
   }
 
-  // Threshold intro: lift the curtain when it has played, or at once on skip/click/key
+  // Threshold intro: the light follows the pointer; click, tap or any key opens the door
   if (root.classList.contains('intro')) {
     var th = document.querySelector('.threshold');
-    var done = function () { root.classList.add('intro-done'); };
-    var skip = function () { if (!root.classList.contains('intro-done')) { root.classList.add('intro-skip'); setTimeout(done, 600); } };
+    var opened = false;
+    var openDoor = function () {
+      if (opened) return; opened = true;
+      root.classList.add('th-open');
+      setTimeout(function () { root.classList.add('intro-done'); }, 1700);
+    };
     if (th) {
-      th.addEventListener('animationend', function (e) { if (e.target === th) done(); });
-      th.addEventListener('click', skip);
+      if (finePointer) th.addEventListener('pointermove', function (e) {
+        if (!e.clientX && !e.clientY) return;
+        th.style.setProperty('--lx', e.clientX + 'px');
+        th.style.setProperty('--ly', e.clientY + 'px');
+      });
+      th.addEventListener('click', openDoor);
     }
-    document.addEventListener('keydown', skip, { once: true });
-    setTimeout(done, 3400); // safety net
+    document.addEventListener('keydown', openDoor, { once: true });
+    window.addEventListener('wheel', openDoor, { once: true, passive: true });
+    setTimeout(openDoor, 6000); // opens on its own if nobody does
   }
 
   // The three big doors in Contact: go to the doors and light the one chosen
