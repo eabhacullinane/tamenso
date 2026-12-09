@@ -80,7 +80,6 @@
       <p class="eyebrow light">{{hero.eyebrow}}</p>
       <h1>
         <span class="irish">Táménso</span>
-        <span class="gloss">{{hero.gloss}}</span>
       </h1>
       <p class="lede">{{hero.lede}}</p>
       <div class="ctas">
@@ -91,8 +90,6 @@
     <a class="scroll-cue" href="#rooms" aria-label="{{nav.rooms}}"><span></span></a>
   </section>
 
-  <!-- ============ LANGUAGE BAND ============ -->
-  <div class="band" aria-hidden="true"><div class="band-track"><div class="band-set"><span>Tá mé anseo</span><svg class="band-mark"><use href="#mark"/></svg><span>I am here</span><svg class="band-mark"><use href="#mark"/></svg><span>Sono qui</span><svg class="band-mark"><use href="#mark"/></svg><span>Je suis là</span><svg class="band-mark"><use href="#mark"/></svg></div><div class="band-set"><span>Tá mé anseo</span><svg class="band-mark"><use href="#mark"/></svg><span>I am here</span><svg class="band-mark"><use href="#mark"/></svg><span>Sono qui</span><svg class="band-mark"><use href="#mark"/></svg><span>Je suis là</span><svg class="band-mark"><use href="#mark"/></svg></div></div></div>
 
   <!-- ============ WHY NOW ============ -->
   <section class="why" aria-labelledby="why-h">
@@ -398,7 +395,6 @@
       <h2 id="about-h">{{about.title}}</h2>
       <p>{{about.p1}}</p>
       <p>{{about.p2}}</p>
-      <p class="name-note">{{about.name}}</p>
     </div>
   </section>
 
@@ -461,7 +457,7 @@
 <footer class="site-footer">
   <div class="foot-brand">
     <svg class="foot-mark" aria-hidden="true"><use href="#mark"/></svg>
-    <div><p class="foot-word">Táménso</p><p class="foot-tag">Tá mé anseo · {{footer.tag}}</p></div>
+    <div><p class="foot-word">Táménso</p><p class="foot-tag">{{footer.tag}}</p></div>
   </div>
   <nav class="foot-col" aria-label="{{nav.label}}">
     <a href="#rooms">{{nav.rooms}}</a><a href="#offer">{{nav.offer}}</a><a href="#academy">{{nav.academy}}</a><a href="#about">{{nav.about}}</a>
