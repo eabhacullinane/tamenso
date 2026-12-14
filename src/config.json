@@ -1,0 +1,6 @@
+{
+  "_help": "Fill these in and run python3 build.py. Empty = the button or photo stays hidden.",
+  "booking_url": "",
+  "whatsapp": "",
+  "photo": ""
+}

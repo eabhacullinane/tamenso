@@ -261,5 +261,18 @@
   "faq.q6": "E i miei dati? E l'AI Act?",
   "faq.a6": "L'assistente viene configurato nel tuo account, così mantieni il controllo delle tue informazioni e degli accessi. Vediamo insieme cosa non condividere e come verificare i risultati. Le sessioni aiutano il tuo team a sviluppare l'alfabetizzazione in materia di IA richiesta dall'AI Act; non sono una certificazione di conformità.",
   "intro.enter": "Apri la porta",
-  "rooms.pilot": "Posti pilota aperti"
+  "rooms.pilot": "Posti pilota aperti",
+  "ex.eyebrow": "In pratica",
+  "ex.title": "Come funziona, concretamente",
+  "ex.note": "Esempi di attività che impostiamo insieme.",
+  "ex.before": "Prima",
+  "ex.after": "Dopo",
+  "ex.1.b": "40 email dei fornitori",
+  "ex.1.a": "un riassunto di una pagina: cosa è in ritardo, cosa è cambiato, cosa richiede risposta. Lo controlli in 5 minuti invece di leggere per un'ora.",
+  "ex.2.b": "Recensioni Google in tre lingue",
+  "ex.2.a": "una risposta cordiale già scritta per ciascuna, nella lingua del cliente. Tu leggi, ritocchi e pubblichi.",
+  "ex.3.b": "Un preventivo che richiedeva un pomeriggio",
+  "ex.3.a": "una prima bozza costruita dal tuo listino e dall'email del cliente, pronta da controllare.",
+  "cta.book": "Prenota una chiamata gratuita di 20 minuti",
+  "cta.wa": "Scrivimi su WhatsApp"
 }

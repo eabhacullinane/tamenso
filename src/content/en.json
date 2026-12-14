@@ -261,5 +261,18 @@
   "faq.q6": "What about my data and the AI Act?",
   "faq.a6": "Your assistant is set up in your own account, so you keep control of your information and of who has access. We go through what not to share and how to check results. The sessions help your team build the AI literacy the AI Act asks for; they are not a compliance certificate.",
   "intro.enter": "Open the door",
-  "rooms.pilot": "Pilot places open"
+  "rooms.pilot": "Pilot places open",
+  "ex.eyebrow": "In practice",
+  "ex.title": "What it looks like",
+  "ex.note": "Examples of tasks we set up together.",
+  "ex.before": "Before",
+  "ex.after": "After",
+  "ex.1.b": "40 supplier emails",
+  "ex.1.a": "a one-page summary of what's late, what changed and what needs an answer. You check the summary in 5 minutes instead of reading for an hour.",
+  "ex.2.b": "Google reviews in three languages",
+  "ex.2.a": "a warm reply drafted for each, in the guest's language. You read, adjust and publish.",
+  "ex.3.b": "A quote that took an afternoon",
+  "ex.3.a": "a first draft built from your price list and the client's email, ready for you to check.",
+  "cta.book": "Book a free 20-minute call",
+  "cta.wa": "Message me on WhatsApp"
 }

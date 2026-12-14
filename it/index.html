@@ -15,6 +15,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamenso.com/it/">
 <meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://tamenso.com/assets/og/og-it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Táménso · IA e automazione per le piccole imprese · Online · in tutta Italia">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E7DCC7">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,7 +58,15 @@
   <nav class="nav-links" id="nav-links" aria-label="Principale">
     <a href="#rooms">Cosa faccio</a>
     <a href="#offer">Il tuo percorso</a>
-    <a href="#academy">Academy</a>
+    <span class="soon-wrap">
+      <button type="button" class="nav-soon" aria-expanded="false" aria-controls="academy-pop">Academy <span class="soon-pill">In arrivo</span></button>
+      <span class="pop" id="academy-pop" role="dialog" aria-label="Táménso Academy" hidden>
+        <span class="pop-k">Táménso Academy · lezioni gratuite, in arrivo</span>
+        <span class="pop-t">Impara Claude, nella tua lingua</span>
+        <a class="pop-a" href="mailto:eabha@tamenso.com?subject=Lezioni%20Academy">Ricevi le nuove lezioni via email →</a>
+        <a class="pop-b" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">@tamenso.build ↗</a>
+      </span>
+    </span>
     <a href="#about">Chi sono</a>
     <a href="#brief" class="nav-cta">Contattami</a>
   </nav>
@@ -76,14 +89,14 @@
       <canvas class="dust"></canvas>
     </div>
     <div class="hero-text">
-      <p class="eyebrow light">IA e automazione per le piccole imprese · Online · in tutta Italia</p>
       <h1>
+        <span class="eyebrow light h1-sub">IA e automazione per le piccole imprese · Online · in tutta Italia</span>
         <span class="irish">Táménso</span>
       </h1>
       <p class="lede">In quattro mesi porto l&#x27;intelligenza artificiale nelle piccole e medie imprese, spiegandola nella loro lingua, perché poi possano gestirla in autonomia.</p>
       <div class="ctas">
         <a class="btn btn-glow" href="#offer">Trova il tuo percorso</a>
-        <a class="btn btn-ghost" href="#academy">Scopri l&#x27;Academy</a>
+        
       </div>
     </div>
     <a class="scroll-cue" href="#rooms" aria-label="Cosa faccio"><span></span></a>
@@ -120,39 +133,19 @@
       <h2 id="rooms-h">Più stanze, un solo modo di lavorare</h2>
       <p class="intro">Táménso è la casa; ogni stanza è un modo per aiutarti.</p>
     </div>
-    <div class="room-grid">
+    <div class="room-grid room-grid-3">
       <article class="room reveal tilt">
         <div class="room-top"><span class="room-n">01</span><span class="tag tag-open">Posti pilota aperti</span></div>
         <h3>Configurazione di Claude e assistente su misura</h3>
         <p>In quattro mesi analizziamo dove va il tuo tempo, configuro Claude e alcune automazioni semplici sui tuoi strumenti, poi ti passo tutto perché tu possa gestirlo in autonomia.</p>
-        <ul>
-          <li>Pensato per il tuo settore o per un problema preciso</li>
-          <li>Un assistente che conosce la tua impresa</li>
-          <li>Guide scritte per lavorare in autonomia</li>
-        </ul>
       </article>
       <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">02</span><span class="tag tag-soon">In arrivo</span></div>
-        <h3>Táménso Academy</h3>
-        <p>Brevi lezioni video gratuite, su Instagram e qui, in italiano, francese e inglese, per chi non viene dal mondo tech.</p>
-        <ul>
-          <li>Una cosa utile a settimana, in video</li>
-          <li>Passo dopo passo, su compiti reali di una piccola impresa</li>
-          <li>Gratis, sempre</li>
-        </ul>
-      </article>
-      <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">03</span><span class="tag tag-open">Posti pilota aperti</span></div>
+        <div class="room-top"><span class="room-n">02</span><span class="tag tag-open">Posti pilota aperti</span></div>
         <h3>Nuovi clienti da LinkedIn, con supporto</h3>
         <p>Un supporto mensile per studi, designer e piccoli team che vogliono trovare clienti su LinkedIn senza avere un reparto commerciale.</p>
-        <ul>
-          <li>Un profilo LinkedIn che porta lavoro</li>
-          <li>Campagne Waalaxy impostate e seguite</li>
-          <li>Una newsletter che la gente apre davvero</li>
-        </ul>
       </article>
       <article class="room room-closed reveal tilt">
-        <div class="room-top"><span class="room-n">04</span><span class="tag tag-later">Più avanti</span></div>
+        <div class="room-top"><span class="room-n">03</span><span class="tag tag-later">Più avanti</span></div>
         <div class="closed-door" aria-hidden="true"><span class="cd-leaf"></span><span class="cd-light"></span></div>
         <h3>Altre stanze</h3>
         <p>Strategia, immobiliare e design: porte che si apriranno più avanti.</p>
@@ -161,12 +154,26 @@
   </section>
 
 
+  <!-- ============ IN PRACTICE ============ -->
+  <section class="practice" aria-labelledby="practice-h">
+    <div class="section-head reveal">
+      <p class="eyebrow">In pratica</p>
+      <h2 id="practice-h">Come funziona, concretamente</h2>
+    </div>
+    <ol class="ex-list">
+      <li class="ex reveal"><p class="ex-b"><small>Prima</small>40 email dei fornitori</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>Dopo</small>un riassunto di una pagina: cosa è in ritardo, cosa è cambiato, cosa richiede risposta. Lo controlli in 5 minuti invece di leggere per un&#x27;ora.</p></li>
+      <li class="ex reveal"><p class="ex-b"><small>Prima</small>Recensioni Google in tre lingue</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>Dopo</small>una risposta cordiale già scritta per ciascuna, nella lingua del cliente. Tu leggi, ritocchi e pubblichi.</p></li>
+      <li class="ex reveal"><p class="ex-b"><small>Prima</small>Un preventivo che richiedeva un pomeriggio</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>Dopo</small>una prima bozza costruita dal tuo listino e dall&#x27;email del cliente, pronta da controllare.</p></li>
+    </ol>
+    <p class="ex-note">Esempi di attività che impostiamo insieme.</p>
+  </section>
+
+
   <!-- ============ BY SECTOR / BY PROBLEM ============ -->
   <section class="sectors" id="sectors" aria-labelledby="sectors-h">
     <div class="section-head reveal">
       <p class="eyebrow">Formazione</p>
       <h2 id="sectors-h">Pensata per il tuo settore, o per il problema che vuoi risolvere</h2>
-      <p class="intro">Nessun corso generico sull&#x27;IA. Ogni sessione parte dal tuo lavoro: ti eserciti sulle tue email, sui tuoi preventivi e sui tuoi post.</p>
     </div>
     <div class="sec-grid">
       <div class="sec-col reveal">
@@ -185,7 +192,6 @@
           <li>Comunicazione costante e un piano di marketing</li><li>Trovare nuovi clienti</li><li>Amministrazione dei fornitori</li><li>Verbali e follow-up</li>
           <li>Gestione degli ordini</li><li>Prenotazioni</li><li>Fatture e solleciti di pagamento</li><li>Turni del personale e magazzino</li>
         </ul>
-        <p class="sec-note">Non trovi il tuo? Raccontami cosa ti fa perdere tempo e costruisco la sessione su quello.</p>
       </div>
     </div>
   </section>
@@ -337,53 +343,9 @@
     </div>
   </section>
 
-  <!-- ============ ACADEMY ============ -->
-  <section class="academy" id="academy" aria-labelledby="academy-h">
-    <div class="academy-inner">
-      <div class="section-head left reveal">
-        <p class="eyebrow">Táménso Academy · lezioni gratuite, in arrivo</p>
-        <h2 id="academy-h">Impara Claude, nella tua lingua</h2>
-        <p class="intro">Il materiale migliore sull&#x27;IA è in inglese e pensato per sviluppatori. La Táménso Academy lo trasforma in brevi lezioni gratuite per le piccole imprese: linguaggio semplice, compiti veri, in italiano, francese e inglese.</p>
-        <div class="ctas">
-          <a class="btn btn-ink" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">Guarda su Instagram</a>
-          <a class="btn btn-line" href="mailto:eabha@tamenso.com?subject=Lezioni%20Academy">Ricevi le nuove lezioni via email</a>
-        </div>
-        <a class="video-frame" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">
-          <span class="vf-tag">Lezione 01 · In arrivo</span>
-          <span class="vf-play" aria-hidden="true"></span>
-          <span class="vf-title">Cosa l&#x27;IA può e non può fare per te</span>
-          <span class="vf-bar" aria-hidden="true"><i></i></span>
-        </a>
-      </div>
-      <ol class="modules">
-        <li class="reveal mod-soon"><span class="mod-n">01</span><div><h3>Cosa l&#x27;IA può e non può fare per te <span class="soon">In arrivo</span></h3><p>Un quadro chiaro, senza esagerazioni, di dove ti fa risparmiare tempo e dove no.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">02</span><div><h3>Chiedere bene <span class="soon">In arrivo</span></h3><p>Come spiegare a Claude cosa ti serve, come faresti con un buon collega: contesto, esempi, un risultato chiaro.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">03</span><div><h3>La conoscenza dell&#x27;azienda, in un solo posto <span class="soon">In arrivo</span></h3><p>Progetti, documenti e istruzioni perché le risposte rispecchino davvero la tua impresa.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">04</span><div><h3>Collegare i tuoi strumenti <span class="soon">In arrivo</span></h3><p>Email, calendario, cartelle condivise e CRM, collegati perché l&#x27;assistente possa agire, non solo rispondere.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">05</span><div><h3>Automatizzare un&#x27;attività settimanale <span class="soon">In arrivo</span></h3><p>Da un lavoro ripetitivo a una routine che gira da sola, passo dopo passo.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">06</span><div><h3>Usare l&#x27;IA in modo responsabile <span class="soon">In arrivo</span></h3><p>Dati, privacy, verifica dei risultati e cosa ti chiede l&#x27;AI Act.</p></div></li>
-      </ol>
-    </div>
-    <p class="disclaimer">Costruita a partire dalla documentazione ufficiale e da fonti autorevoli, riscritta e messa alla prova per le piccole imprese. Táménso è un progetto indipendente, non affiliato ad Anthropic né da essa approvato. Claude è un marchio di Anthropic.</p>
-  </section>
-
-  <!-- ============ BUILD IN PUBLIC ============ -->
-  <section class="build" aria-labelledby="build-h">
-    <div class="build-text reveal">
-      <p class="eyebrow">Dietro le quinte</p>
-      <h2 id="build-h">Segui il cantiere</h2>
-      <p>Ogni settimana: una cosa utile che l&#x27;IA può fare per una piccola impresa, mostrata passo dopo passo, in italiano, francese e inglese.</p>
-      <a class="handle" href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">@tamenso.build <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="tiles">
-      <a class="tile t1" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>1 attività · 10 minuti · risparmiati ogni settimana</span></a>
-      <a class="tile t2" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>Il prompt della settimana</span></a>
-      <a class="tile t3" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>Prima → dopo</span></a>
-    </div>
-  </section>
-
   <!-- ============ ABOUT ============ -->
   <section class="about" id="about" aria-labelledby="about-h">
+    
     <div class="about-arch reveal" aria-hidden="true">
       <span class="aa-weave"></span><span class="aa-grain"></span><span class="aa-floor"></span>
       <span class="aa-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -424,6 +386,8 @@
         <a href="#offer" data-call="b"><span>Uso già Claude</span><i aria-hidden="true"></i></a>
         <a href="#offer" data-call="c"><span>Voglio far crescere la mia attività</span><i aria-hidden="true"></i></a>
       </nav>
+      
+      
       <p class="or">oppure scrivimi direttamente</p>
       <a class="mail" href="mailto:eabha@tamenso.com?subject=Ciao%20T%C3%A1m%C3%A9nso">eabha@tamenso.com</a>
     </div>
@@ -459,16 +423,18 @@
     <div><p class="foot-word">Táménso</p><p class="foot-tag">IA, ricerca clienti e siti web per le piccole imprese</p></div>
   </div>
   <nav class="foot-col" aria-label="Principale">
-    <a href="#rooms">Cosa faccio</a><a href="#offer">Il tuo percorso</a><a href="#academy">Academy</a><a href="#about">Chi sono</a>
+    <a href="#rooms">Cosa faccio</a><a href="#offer">Il tuo percorso</a><a href="#about">Chi sono</a>
   </nav>
   <div class="foot-col">
     <a href="mailto:eabha@tamenso.com">eabha@tamenso.com</a>
+    
     <a href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">Instagram @tamenso.build</a>
     <span class="foot-langs"><a href="/" hreflang="en">English</a> · <a href="/it/" hreflang="it">Italiano</a> · <a href="/fr/" hreflang="fr">Français</a></span>
   </div>
   <div class="foot-base">
     <span>© <span id="year">2026</span> Táménso · Eabha Cullinane EI · Paris</span>
     <a href="/mentions-legales.html">Note legali</a>
+    <p class="foot-note">Costruita a partire dalla documentazione ufficiale e da fonti autorevoli, riscritta e messa alla prova per le piccole imprese. Táménso è un progetto indipendente, non affiliato ad Anthropic né da essa approvato. Claude è un marchio di Anthropic.</p>
   </div>
 </footer>
 <a class="float-cta" href="#offer" hidden>Trova il tuo percorso</a>

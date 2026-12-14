@@ -15,6 +15,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamenso.com{{path}}">
 <meta property="og:locale" content="{{meta.locale}}">
+<meta property="og:image" content="https://tamenso.com/assets/og/og-{{lang}}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Táménso · {{hero.eyebrow}}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E7DCC7">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,7 +58,15 @@
   <nav class="nav-links" id="nav-links" aria-label="{{nav.label}}">
     <a href="#rooms">{{nav.rooms}}</a>
     <a href="#offer">{{nav.offer}}</a>
-    <a href="#academy">{{nav.academy}}</a>
+    <span class="soon-wrap">
+      <button type="button" class="nav-soon" aria-expanded="false" aria-controls="academy-pop">{{nav.academy}} <span class="soon-pill">{{player.soon}}</span></button>
+      <span class="pop" id="academy-pop" role="dialog" aria-label="Táménso Academy" hidden>
+        <span class="pop-k">{{academy.eyebrow}}</span>
+        <span class="pop-t">{{academy.title}}</span>
+        <a class="pop-a" href="mailto:eabha@tamenso.com?subject={{academy.mailsubject}}">{{academy.cta}} →</a>
+        <a class="pop-b" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">@tamenso.build ↗</a>
+      </span>
+    </span>
     <a href="#about">{{nav.about}}</a>
     <a href="#brief" class="nav-cta">{{nav.contact}}</a>
   </nav>
@@ -76,14 +89,14 @@
       <canvas class="dust"></canvas>
     </div>
     <div class="hero-text">
-      <p class="eyebrow light">{{hero.eyebrow}}</p>
       <h1>
+        <span class="eyebrow light h1-sub">{{hero.eyebrow}}</span>
         <span class="irish">Táménso</span>
       </h1>
       <p class="lede">{{hero.lede}}</p>
       <div class="ctas">
         <a class="btn btn-glow" href="#offer">{{hero.cta1}}</a>
-        <a class="btn btn-ghost" href="#academy">{{hero.cta2}}</a>
+        <!--if cfg.booking_url--><a class="btn btn-ghost" href="{{cfg.booking_url}}" rel="noopener" target="_blank">{{cta.book}}</a><!--else--><!--if cfg.whatsapp--><a class="btn btn-ghost" href="https://wa.me/{{cfg.whatsapp}}" rel="noopener" target="_blank">{{cta.wa}}</a><!--endif--><!--endif-->
       </div>
     </div>
     <a class="scroll-cue" href="#rooms" aria-label="{{nav.rooms}}"><span></span></a>
@@ -120,39 +133,19 @@
       <h2 id="rooms-h">{{rooms.title}}</h2>
       <p class="intro">{{rooms.intro}}</p>
     </div>
-    <div class="room-grid">
+    <div class="room-grid room-grid-3">
       <article class="room reveal tilt">
         <div class="room-top"><span class="room-n">01</span><span class="tag tag-open">{{rooms.pilot}}</span></div>
         <h3>{{rooms.r1.title}}</h3>
         <p>{{rooms.r1.text}}</p>
-        <ul>
-          <li>{{rooms.r1.b1}}</li>
-          <li>{{rooms.r1.b2}}</li>
-          <li>{{rooms.r1.b3}}</li>
-        </ul>
       </article>
       <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">02</span><span class="tag tag-soon">{{player.soon}}</span></div>
-        <h3>{{rooms.r2.title}}</h3>
-        <p>{{rooms.r2.text}}</p>
-        <ul>
-          <li>{{rooms.r2.b1}}</li>
-          <li>{{rooms.r2.b2}}</li>
-          <li>{{rooms.r2.b3}}</li>
-        </ul>
-      </article>
-      <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">03</span><span class="tag tag-open">{{rooms.pilot}}</span></div>
+        <div class="room-top"><span class="room-n">02</span><span class="tag tag-open">{{rooms.pilot}}</span></div>
         <h3>{{rooms.r3.title}}</h3>
         <p>{{rooms.r3.text}}</p>
-        <ul>
-          <li>{{rooms.r3.b1}}</li>
-          <li>{{rooms.r3.b2}}</li>
-          <li>{{rooms.r3.b3}}</li>
-        </ul>
       </article>
       <article class="room room-closed reveal tilt">
-        <div class="room-top"><span class="room-n">04</span><span class="tag tag-later">{{rooms.later}}</span></div>
+        <div class="room-top"><span class="room-n">03</span><span class="tag tag-later">{{rooms.later}}</span></div>
         <div class="closed-door" aria-hidden="true"><span class="cd-leaf"></span><span class="cd-light"></span></div>
         <h3>{{rooms.r4.title}}</h3>
         <p>{{rooms.r4.text}}</p>
@@ -161,12 +154,26 @@
   </section>
 
 
+  <!-- ============ IN PRACTICE ============ -->
+  <section class="practice" aria-labelledby="practice-h">
+    <div class="section-head reveal">
+      <p class="eyebrow">{{ex.eyebrow}}</p>
+      <h2 id="practice-h">{{ex.title}}</h2>
+    </div>
+    <ol class="ex-list">
+      <li class="ex reveal"><p class="ex-b"><small>{{ex.before}}</small>{{ex.1.b}}</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>{{ex.after}}</small>{{ex.1.a}}</p></li>
+      <li class="ex reveal"><p class="ex-b"><small>{{ex.before}}</small>{{ex.2.b}}</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>{{ex.after}}</small>{{ex.2.a}}</p></li>
+      <li class="ex reveal"><p class="ex-b"><small>{{ex.before}}</small>{{ex.3.b}}</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>{{ex.after}}</small>{{ex.3.a}}</p></li>
+    </ol>
+    <p class="ex-note">{{ex.note}}</p>
+  </section>
+
+
   <!-- ============ BY SECTOR / BY PROBLEM ============ -->
   <section class="sectors" id="sectors" aria-labelledby="sectors-h">
     <div class="section-head reveal">
       <p class="eyebrow">{{sec.eyebrow}}</p>
       <h2 id="sectors-h">{{sec.title}}</h2>
-      <p class="intro">{{sec.intro}}</p>
     </div>
     <div class="sec-grid">
       <div class="sec-col reveal">
@@ -185,7 +192,6 @@
           <li>{{sec.p5}}</li><li>{{sec.p6}}</li><li>{{sec.p7}}</li><li>{{sec.p8}}</li>
           <li>{{sec.p9}}</li><li>{{sec.p10}}</li><li>{{sec.p11}}</li><li>{{sec.p12}}</li>
         </ul>
-        <p class="sec-note">{{sec.note}}</p>
       </div>
     </div>
   </section>
@@ -337,58 +343,14 @@
     </div>
   </section>
 
-  <!-- ============ ACADEMY ============ -->
-  <section class="academy" id="academy" aria-labelledby="academy-h">
-    <div class="academy-inner">
-      <div class="section-head left reveal">
-        <p class="eyebrow">{{academy.eyebrow}}</p>
-        <h2 id="academy-h">{{academy.title}}</h2>
-        <p class="intro">{{academy.intro}}</p>
-        <div class="ctas">
-          <a class="btn btn-ink" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">{{academy.cta2}}</a>
-          <a class="btn btn-line" href="mailto:eabha@tamenso.com?subject={{academy.mailsubject}}">{{academy.cta}}</a>
-        </div>
-        <a class="video-frame" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">
-          <span class="vf-tag">{{player.lesson}} 01 · {{player.soon}}</span>
-          <span class="vf-play" aria-hidden="true"></span>
-          <span class="vf-title">{{academy.c1.title}}</span>
-          <span class="vf-bar" aria-hidden="true"><i></i></span>
-        </a>
-      </div>
-      <ol class="modules">
-        <li class="reveal mod-soon"><span class="mod-n">01</span><div><h3>{{academy.c1.title}} <span class="soon">{{player.soon}}</span></h3><p>{{academy.c1.text}}</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">02</span><div><h3>{{academy.c2.title}} <span class="soon">{{player.soon}}</span></h3><p>{{academy.c2.text}}</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">03</span><div><h3>{{academy.c3.title}} <span class="soon">{{player.soon}}</span></h3><p>{{academy.c3.text}}</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">04</span><div><h3>{{academy.c4.title}} <span class="soon">{{player.soon}}</span></h3><p>{{academy.c4.text}}</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">05</span><div><h3>{{academy.c5.title}} <span class="soon">{{player.soon}}</span></h3><p>{{academy.c5.text}}</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">06</span><div><h3>{{academy.c6.title}} <span class="soon">{{player.soon}}</span></h3><p>{{academy.c6.text}}</p></div></li>
-      </ol>
-    </div>
-    <p class="disclaimer">{{academy.disclaimer}}</p>
-  </section>
-
-  <!-- ============ BUILD IN PUBLIC ============ -->
-  <section class="build" aria-labelledby="build-h">
-    <div class="build-text reveal">
-      <p class="eyebrow">{{build.eyebrow}}</p>
-      <h2 id="build-h">{{build.title}}</h2>
-      <p>{{build.text}}</p>
-      <a class="handle" href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">@tamenso.build <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="tiles">
-      <a class="tile t1" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>{{build.t1}}</span></a>
-      <a class="tile t2" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>{{build.t2}}</span></a>
-      <a class="tile t3" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>{{build.t3}}</span></a>
-    </div>
-  </section>
-
   <!-- ============ ABOUT ============ -->
   <section class="about" id="about" aria-labelledby="about-h">
+    <!--if cfg.photo--><figure class="about-photo reveal"><img src="{{cfg.photo}}" alt="Eabha Cullinane" width="720" height="900" loading="lazy" decoding="async"></figure><!--else-->
     <div class="about-arch reveal" aria-hidden="true">
       <span class="aa-weave"></span><span class="aa-grain"></span><span class="aa-floor"></span>
       <span class="aa-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <svg class="about-mark"><use href="#mark"/></svg>
-    </div>
+    </div><!--endif-->
     <div class="about-text reveal">
       <p class="eyebrow">{{about.eyebrow}}</p>
       <h2 id="about-h">{{about.title}}</h2>
@@ -424,6 +386,8 @@
         <a href="#offer" data-call="b"><span>{{paths.b.title}}</span><i aria-hidden="true"></i></a>
         <a href="#offer" data-call="c"><span>{{paths.c.title}}</span><i aria-hidden="true"></i></a>
       </nav>
+      <!--if cfg.booking_url--><p class="direct"><a class="btn btn-glow" href="{{cfg.booking_url}}" rel="noopener" target="_blank">{{cta.book}}</a></p><!--endif-->
+      <!--if cfg.whatsapp--><p class="direct"><a class="wa-link" href="https://wa.me/{{cfg.whatsapp}}" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z" fill="currentColor"/></svg>{{cta.wa}}</a></p><!--endif-->
       <p class="or">{{contact.or}}</p>
       <a class="mail" href="mailto:eabha@tamenso.com?subject={{contact.mailsubject}}">eabha@tamenso.com</a>
     </div>
@@ -459,16 +423,18 @@
     <div><p class="foot-word">Táménso</p><p class="foot-tag">{{footer.tag}}</p></div>
   </div>
   <nav class="foot-col" aria-label="{{nav.label}}">
-    <a href="#rooms">{{nav.rooms}}</a><a href="#offer">{{nav.offer}}</a><a href="#academy">{{nav.academy}}</a><a href="#about">{{nav.about}}</a>
+    <a href="#rooms">{{nav.rooms}}</a><a href="#offer">{{nav.offer}}</a><a href="#about">{{nav.about}}</a>
   </nav>
   <div class="foot-col">
     <a href="mailto:eabha@tamenso.com">eabha@tamenso.com</a>
+    <!--if cfg.whatsapp--><a href="https://wa.me/{{cfg.whatsapp}}" rel="noopener" target="_blank">WhatsApp</a><!--endif-->
     <a href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">Instagram @tamenso.build</a>
     <span class="foot-langs"><a href="/" hreflang="en">English</a> · <a href="/it/" hreflang="it">Italiano</a> · <a href="/fr/" hreflang="fr">Français</a></span>
   </div>
   <div class="foot-base">
     <span>© <span id="year">2026</span> Táménso · Eabha Cullinane EI · Paris</span>
     <a href="/mentions-legales.html">{{footer.legal}}</a>
+    <p class="foot-note">{{academy.disclaimer}}</p>
   </div>
 </footer>
 <a class="float-cta" href="#offer" hidden>{{hero.cta1}}</a>

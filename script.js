@@ -47,6 +47,16 @@
     });
   })();
 
+  // Academy: "coming soon" panel in the menu
+  var soonBtn = document.querySelector('.nav-soon');
+  var pop = document.getElementById('academy-pop');
+  if (soonBtn && pop) {
+    var setPop = function (open) { pop.hidden = !open; soonBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    soonBtn.addEventListener('click', function (e) { e.stopPropagation(); setPop(pop.hidden); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.soon-wrap')) setPop(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { setPop(false); soonBtn.focus(); } });
+  }
+
   // Header: light text over the dark hero, stone bar once past it
   var bar = document.querySelector('.site-nav');
   var hero = document.getElementById('hero');

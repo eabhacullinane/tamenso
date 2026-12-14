@@ -261,5 +261,18 @@
   "faq.q6": "Et mes données ? Et l'AI Act ?",
   "faq.a6": "Votre assistant est configuré dans votre propre compte : vous gardez la maîtrise de vos informations et des accès. Nous voyons ensemble ce qu'il ne faut pas partager et comment vérifier les résultats. Les séances aident votre équipe à acquérir la maîtrise de l'IA demandée par l'AI Act ; elles ne valent pas certificat de conformité.",
   "intro.enter": "Ouvrez la porte",
-  "rooms.pilot": "Places pilotes ouvertes"
+  "rooms.pilot": "Places pilotes ouvertes",
+  "ex.eyebrow": "Concrètement",
+  "ex.title": "À quoi ça ressemble",
+  "ex.note": "Exemples de tâches que nous mettons en place ensemble.",
+  "ex.before": "Avant",
+  "ex.after": "Après",
+  "ex.1.b": "40 e-mails fournisseurs",
+  "ex.1.a": "un résumé d'une page : ce qui est en retard, ce qui a changé, ce qui attend une réponse. Vous le vérifiez en 5 minutes au lieu de lire pendant une heure.",
+  "ex.2.b": "Des avis Google en trois langues",
+  "ex.2.a": "une réponse chaleureuse déjà rédigée pour chacun, dans la langue du client. Vous relisez, ajustez et publiez.",
+  "ex.3.b": "Un devis qui prenait un après-midi",
+  "ex.3.a": "un premier jet construit à partir de votre grille tarifaire et de l'e-mail du client, prêt à vérifier.",
+  "cta.book": "Réserver un appel gratuit de 20 minutes",
+  "cta.wa": "Écrivez-moi sur WhatsApp"
 }
