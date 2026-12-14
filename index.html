@@ -15,11 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamenso.com/">
 <meta property="og:locale" content="en_GB">
-<meta name="theme-color" content="#E7DCC7">
+<meta property="og:image" content="https://tamenso.com/assets/img/door.webp">
+<meta name="theme-color" content="#191613">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<script>try{if(!sessionStorage.getItem('tamenso-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('tamenso-intro','1')}}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/worksans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/door.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/styles.css?v=3">
+<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'no-motion':'motion')</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,22 +37,14 @@
 }
 </script>
 </head>
-<body class="home">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <radialGradient id="g-door" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#F6D7A2"/><stop offset=".45" stop-color="#D99A52"/><stop offset="1" stop-color="#9A4A26"/></radialGradient>
-  <symbol id="mark" viewBox="0 0 100 130"><path d="M8 126V50a42 42 0 0 1 84 0v76" fill="none" stroke="currentColor" stroke-width="5"/><path d="M26 126V60a24 24 0 0 1 48 0v66z" fill="url(#g-door)"/><path d="M2 126h96" stroke="currentColor" stroke-width="5"/></symbol>
+  <symbol id="mark" viewBox="0 0 100 130"><path d="M10 128V50a40 40 0 0 1 80 0v78" fill="none" stroke="currentColor" stroke-width="6"/><path d="M28 128V62a22 22 0 0 1 44 0v66z" fill="#D99A52"/></symbol>
 </defs></svg>
-<div class="threshold" aria-hidden="true">
-  <div class="th-door"><span class="th-light"></span><span class="th-leaf"><i></i></span></div>
-  <p class="th-word">Táménso</p>
-  <p class="th-hint">Open the door</p>
-</div>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-nav" id="top">
-  <a class="word" href="/" aria-label="Táménso"><svg class="word-mark" aria-hidden="true"><use href="#mark"/></svg>Táménso</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
-  <span class="menu-layers" aria-hidden="true"><i></i><i></i></span>
+<header class="nav on-dark" id="top">
+  <a class="word" href="/" aria-label="Táménso"><svg class="word-mark" aria-hidden="true"><use href="#mark"/></svg><span>Táménso</span></a>
   <nav class="nav-links" id="nav-links" aria-label="Main">
     <a href="#rooms">What I do</a>
     <a href="#offer">Your path</a>
@@ -62,418 +57,328 @@
     <a href="/it/" hreflang="it" lang="it" >IT</a>
     <a href="/fr/" hreflang="fr" lang="fr" >FR</a>
   </div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
 </header>
 
 <main id="main" tabindex="-1">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <div class="tunnel" aria-hidden="true">
-      <div class="scene">
-        <div class="floor"></div>
-        <span class="ring" style="--i:0"></span><span class="ring" style="--i:1"></span><span class="ring" style="--i:2"></span><span class="ring" style="--i:3"></span><span class="ring" style="--i:4"></span><span class="ring" style="--i:5"></span><span class="ring" style="--i:6"></span><span class="ring" style="--i:7"></span><span class="ring" style="--i:8"></span><span class="ring" style="--i:9"></span><span class="ring" style="--i:10"></span><span class="ring" style="--i:11"></span><span class="ring" style="--i:12"></span><span class="ring" style="--i:13"></span>
-        <div class="core"></div>
+  <!-- ============ HERO: the door opens as you scroll ============ -->
+  <div class="threshold" id="hero">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="door" aria-hidden="true">
+        <img class="door-art" src="/assets/img/door.webp" alt="" width="800" height="800" fetchpriority="high" decoding="async">
+        <span class="door-light"></span>
       </div>
-      <canvas class="dust"></canvas>
-    </div>
-    <div class="hero-text">
-      <p class="eyebrow light">AI &amp; automation for small businesses · Online · Italy first</p>
-      <h1>
-        <span class="irish">Táménso</span>
-      </h1>
-      <p class="lede">I set up AI for small and medium businesses over four months, explained in their own language, so they can then run it on their own.</p>
-      <div class="ctas">
-        <a class="btn btn-glow" href="#offer">Find your path</a>
-        <a class="btn btn-ghost" href="#academy">See the Academy</a>
+      <div class="hero-text">
+        <p class="kicker">AI &amp; automation for small businesses · Online · Italy first</p>
+        <h1 id="hero-h">Táménso</h1>
+        <p class="lede">I set up AI for small and medium businesses over four months, explained in their own language, so they can then run it on their own.</p>
+        <div class="ctas">
+          <a class="btn btn-rust" href="#offer">Find your path</a>
+          <a class="link-arrow light" href="#academy">See the Academy <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-    </div>
-    <a class="scroll-cue" href="#rooms" aria-label="What I do"><span></span></a>
-  </section>
+      <span class="paper-veil" aria-hidden="true"></span>
+    </section>
+  </div>
 
-
-  <!-- ============ WHY NOW ============ -->
-  <section class="why" aria-labelledby="why-h">
-    <div class="why-inner">
-      <p class="eyebrow light">Why now</p>
-      <h2 id="why-h" class="why-title reveal">Most small businesses haven&#x27;t opened this door yet. The ones that do pull ahead.</h2>
-      <div class="stats">
-        <figure class="stat reveal">
-          <span class="num" data-count>20%</span>
-          <figcaption>of EU companies with 10+ employees used AI in 2025, up from 13.5% a year earlier. Four in five still don&#x27;t.</figcaption>
-        </figure>
-        <figure class="stat reveal">
-          <span class="num" data-count>17% vs 55%</span>
-          <figcaption>AI use in small EU companies (10–49 people) versus large ones (250+). The gap is skills and time, not size.</figcaption>
-        </figure>
-        <figure class="stat reveal">
-          <span class="num" data-count>AI Act, art. 4</span>
-          <figcaption>Since February 2025, the EU&#x27;s AI law asks every business that uses AI at work to make sure its people understand it.</figcaption>
-        </figure>
-      </div>
-      <p class="sources">Sources: <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2" rel="noopener" target="_blank">Eurostat, December 2025</a> · <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener" target="_blank">AI Act (Regulation (EU) 2024/1689), art. 4</a></p>
-    </div>
-  </section>
-
-  <!-- ============ ROOMS ============ -->
+  <!-- ============ WHAT I DO (why now · rooms · sectors) ============ -->
   <section class="rooms" id="rooms" aria-labelledby="rooms-h">
-    <div class="section-head reveal">
-      <p class="eyebrow">What I do</p>
-      <h2 id="rooms-h">Several rooms, one way of working</h2>
-      <p class="intro">Táménso is the house; each room is a way I can help.</p>
-    </div>
-    <div class="room-grid">
-      <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">01</span><span class="tag tag-soon">Opening 2027</span></div>
-        <h3>Claude set-up &amp; your own assistant</h3>
-        <p>Over four months, we map where your time goes, set up Claude and simple automations on your tools, and hand everything over so you can run it yourself.</p>
-        <ul>
-          <li>Built around your sector or one problem</li>
-          <li>An assistant that knows your business</li>
-          <li>Written guides so you&#x27;re autonomous</li>
-        </ul>
-      </article>
-      <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">02</span><span class="tag tag-soon">Opening 2027</span></div>
-        <h3>Táménso Academy</h3>
-        <p>Short, free video lessons on Instagram and here, in Italian, French and English, for people who don&#x27;t come from tech.</p>
-        <ul>
-          <li>One useful thing each week, on camera</li>
-          <li>Step by step, on real small-business tasks</li>
-          <li>Free, always</li>
-        </ul>
-      </article>
-      <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">03</span><span class="tag tag-soon">Opening 2027</span></div>
-        <h3>LinkedIn outreach, with support</h3>
-        <p>Monthly support for studios, designers and small teams who want to find clients on LinkedIn without a sales department.</p>
-        <ul>
-          <li>A LinkedIn profile that brings work</li>
-          <li>Waalaxy campaigns set up and followed</li>
-          <li>A newsletter people actually open</li>
-        </ul>
-      </article>
-      <article class="room room-closed reveal tilt">
-        <div class="room-top"><span class="room-n">04</span><span class="tag tag-later">Later</span></div>
-        <div class="closed-door" aria-hidden="true"><span class="cd-leaf"></span><span class="cd-light"></span></div>
-        <h3>More rooms</h3>
-        <p>Strategy, real estate and design: doors that will open later.</p>
-      </article>
-    </div>
-  </section>
-
-
-  <!-- ============ BY SECTOR / BY PROBLEM ============ -->
-  <section class="sectors" id="sectors" aria-labelledby="sectors-h">
-    <div class="section-head reveal">
-      <p class="eyebrow">Trainings</p>
-      <h2 id="sectors-h">Built for your sector, or for the problem you want gone</h2>
-      <p class="intro">No generic AI course. Each session starts from your work, so you practise on your real emails, quotes and posts.</p>
-    </div>
-    <div class="sec-grid">
-      <div class="sec-col reveal">
-        <h3>By sector</h3>
-        <ul class="sec-list">
-          <li><span class="sec-n">01</span><strong>Food service</strong><span class="sec-arrow" aria-hidden="true">→</span></li>
-          <li><span class="sec-n">02</span><strong>Hospitality</strong><span class="sec-arrow" aria-hidden="true">→</span></li>
-          <li><span class="sec-n">03</span><strong>Design &amp; architecture</strong><span class="sec-arrow" aria-hidden="true">→</span></li>
-          <li><span class="sec-n">04</span><strong>Fashion &amp; creative</strong><span class="sec-arrow" aria-hidden="true">→</span></li>
-        </ul>
+    <div class="wrap">
+      <div class="why">
+        <p class="label">Why now</p>
+        <h2 class="why-title reveal">Most small businesses haven&#x27;t opened this door yet. The ones that do pull ahead.</h2>
+        <dl class="stats">
+          <div class="stat reveal"><dt>20%</dt><dd>of EU companies with 10+ employees used AI in 2025, up from 13.5% a year earlier. Four in five still don&#x27;t.</dd></div>
+          <div class="stat reveal"><dt>17% vs 55%</dt><dd>AI use in small EU companies (10–49 people) versus large ones (250+). The gap is skills and time, not size.</dd></div>
+          <div class="stat reveal"><dt>AI Act, art. 4</dt><dd>Since February 2025, the EU&#x27;s AI law asks every business that uses AI at work to make sure its people understand it.</dd></div>
+        </dl>
+        <p class="sources">Sources: <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2" rel="noopener" target="_blank">Eurostat, December 2025</a> · <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener" target="_blank">AI Act (Regulation (EU) 2024/1689), art. 4</a></p>
       </div>
-      <div class="sec-col reveal">
-        <h3>By problem</h3>
-        <ul class="chips">
-          <li>Too many emails</li><li>Quotes take hours</li><li>Replying to reviews</li><li>Menus &amp; translations</li>
-          <li>Constant communication &amp; a marketing plan</li><li>Finding new clients</li><li>Supplier admin</li><li>Meeting notes &amp; follow-ups</li>
-          <li>Order management</li><li>Reservations &amp; bookings</li><li>Invoices &amp; payment reminders</li><li>Staff schedules &amp; stock</li>
-        </ul>
-        <p class="sec-note">Don&#x27;t see yours? Tell me what takes too long, and the session is built around it.</p>
+
+      <div class="head reveal">
+        <p class="label">What I do</p>
+        <h2 id="rooms-h">Several rooms, one way of working</h2>
+        <p class="intro">Táménso is the house; each room is a way I can help.</p>
+      </div>
+
+      <ol class="room-list">
+        <li class="room reveal">
+          <span class="room-n">01</span>
+          <h3>Claude set-up &amp; your own assistant</h3>
+          <div class="room-body">
+            <p>Over four months, we map where your time goes, set up Claude and simple automations on your tools, and hand everything over so you can run it yourself.</p>
+            <ul><li>Built around your sector or one problem</li><li>An assistant that knows your business</li><li>Written guides so you&#x27;re autonomous</li></ul>
+            <p class="status">Opening 2027</p>
+          </div>
+        </li>
+        <li class="room reveal">
+          <span class="room-n">02</span>
+          <h3>Táménso Academy</h3>
+          <div class="room-body">
+            <p>Short, free video lessons on Instagram and here, in Italian, French and English, for people who don&#x27;t come from tech.</p>
+            <ul><li>One useful thing each week, on camera</li><li>Step by step, on real small-business tasks</li><li>Free, always</li></ul>
+            <p class="status">Opening 2027</p>
+          </div>
+        </li>
+        <li class="room reveal">
+          <span class="room-n">03</span>
+          <h3>LinkedIn outreach, with support</h3>
+          <div class="room-body">
+            <p>Monthly support for studios, designers and small teams who want to find clients on LinkedIn without a sales department.</p>
+            <ul><li>A LinkedIn profile that brings work</li><li>Waalaxy campaigns set up and followed</li><li>A newsletter people actually open</li></ul>
+            <p class="status">Opening 2027</p>
+          </div>
+        </li>
+        <li class="room room-later reveal">
+          <span class="room-n">04</span>
+          <h3>More rooms</h3>
+          <div class="room-body"><p>Strategy, real estate and design: doors that will open later. <span class="status">Later</span></p></div>
+        </li>
+      </ol>
+
+      <div class="sectors reveal" id="sectors">
+        <div class="sec-intro">
+          <p class="label">Trainings</p>
+          <h3>Built for your sector, or for the problem you want gone</h3>
+          <p>No generic AI course. Each session starts from your work, so you practise on your real emails, quotes and posts.</p>
+        </div>
+        <div class="sec-col">
+          <h4>By sector</h4>
+          <ul class="plain"><li>Food service</li><li>Hospitality</li><li>Design &amp; architecture</li><li>Fashion &amp; creative</li></ul>
+        </div>
+        <div class="sec-col">
+          <h4>By problem</h4>
+          <ul class="flow"><li>Too many emails</li><li>Quotes take hours</li><li>Replying to reviews</li><li>Menus &amp; translations</li><li>Constant communication &amp; a marketing plan</li><li>Finding new clients</li><li>Supplier admin</li><li>Meeting notes &amp; follow-ups</li><li>Order management</li><li>Reservations &amp; bookings</li><li>Invoices &amp; payment reminders</li><li>Staff schedules &amp; stock</li></ul>
+          <p class="note">Don&#x27;t see yours? Tell me what takes too long, and the session is built around it.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ METHOD ============ -->
+  <!-- ============ THE FOUR MONTHS ============ -->
   <section class="method" aria-labelledby="method-h">
-    <div class="section-head reveal">
-      <p class="eyebrow">How it works</p>
-      <h2 id="method-h">Four months, then it&#x27;s yours</h2>
-    </div>
-    <ol class="steps steps-4">
-      <li class="reveal"><span class="step-n">Month 1</span><h3>Map</h3><p>An online call to see where your time goes. We choose the two or three tasks worth automating first.</p></li>
-      <li class="reveal"><span class="step-n">Month 2</span><h3>Set up</h3><p>I set up the assistant, the automations or the website on the tools you already use.</p></li>
-      <li class="reveal"><span class="step-n">Month 3</span><h3>Hand over</h3><p>You get written guides and templates, and we go through them together until you can adjust things yourself.</p></li>
-      <li class="reveal"><span class="step-n">Month 4</span><h3>Run it yourself</h3><p>You run it on your own. One check-in call to fix what isn&#x27;t working, then you&#x27;re independent.</p></li>
-    </ol>
-  </section>
-
-
-  <!-- ============ YOUR PATH (doors) ============ -->
-  <section class="paths" id="offer" aria-labelledby="offer-h">
-    <div class="section-head reveal">
-      <p class="eyebrow">Your path</p>
-      <h2 id="offer-h">Choose your door. Combine the rooms.</h2>
-      <p class="intro">Every business starts somewhere different. Open the doors that fit you and pick what you need; the price is built around your combination.</p>
-    </div>
-    <div class="pdoors">
-      <div class="pdoor reveal" data-door="a">
-        <div class="arch-frame" aria-hidden="true"><div class="arch-glow"></div><div class="leaf"><span class="knob"></span></div></div>
-        <h3>I&#x27;m new to Claude</h3>
-        <p class="pdoor-sub">Start from zero, at your pace</p>
-        <p class="pick">Pick one level · each includes the one before</p>
-        <ul class="opts" role="list">
-            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">Set up my account together</span><span class="opt-hint">One session: account, first project, first useful task</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">First steps</span><span class="opt-hint">A few sessions to build the daily habits. Includes the account set-up</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">Full support</span><span class="opt-hint">The four-month programme, until you can run it on your own. Includes everything above</span></button></li>
-        </ul>
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="label">How it works</p>
+        <h2 id="method-h">Four months, then it&#x27;s yours</h2>
       </div>
-      <div class="pdoor reveal" data-door="b">
-        <div class="arch-frame" aria-hidden="true"><div class="arch-glow"></div><div class="leaf"><span class="knob"></span></div></div>
-        <h3>I already use Claude</h3>
-        <p class="pdoor-sub">Make it work for you every day</p>
-        <p class="pick">Pick any · combine with other doors</p>
-        <ul class="opts" role="list">
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">An assistant for my business</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">Automations for daily tasks</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">Connect my tools</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">A session on one problem</span></button></li>
-        </ul>
+      <div class="timeline">
+        <span class="tl-line" aria-hidden="true"><i></i></span>
+        <ol class="months">
+          <li class="reveal"><span class="m-n">Month 1</span><h3>Map</h3><p>An online call to see where your time goes. We choose the two or three tasks worth automating first.</p></li>
+          <li class="reveal"><span class="m-n">Month 2</span><h3>Set up</h3><p>I set up the assistant, the automations or the website on the tools you already use.</p></li>
+          <li class="reveal"><span class="m-n">Month 3</span><h3>Hand over</h3><p>You get written guides and templates, and we go through them together until you can adjust things yourself.</p></li>
+          <li class="reveal is-last"><span class="m-n">Month 4</span><h3>Run it yourself</h3><p>You run it on your own. One check-in call to fix what isn&#x27;t working, then you&#x27;re independent.</p></li>
+        </ol>
       </div>
-      <div class="pdoor reveal" data-door="c">
-        <div class="arch-frame" aria-hidden="true"><div class="arch-glow"></div><div class="leaf"><span class="knob"></span></div></div>
-        <h3>I want to grow my business</h3>
-        <p class="pdoor-sub">Find new clients, build your presence, automate your outreach</p>
-        <p class="pick">Pick any · combine with other doors</p>
-        <ul class="opts" role="list">
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">Automated outreach to new clients</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">A stronger LinkedIn presence</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">A website</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">Brand visuals &amp; logo</span></button></li>
-        </ul>
-      </div>
-    </div>
-    <div class="path-panel reveal" aria-live="polite"
-         data-subject="My Táménso path" data-hello="Hello Eabha, here is the path I&#x27;d like:">
-      <div class="path-head">
-        <div class="path-top"><p class="eyebrow light">Your path <span class="path-count" hidden></span></p><button type="button" class="path-reset" hidden>Start over</button></div>
-        <p class="path-empty">Open a door to start building your path.</p>
-        <ol class="path-list"></ol>
-      </div>
-      <div class="path-side">
-        <p class="path-note">Prices depend on your combination. Tell me a little about your business and I&#x27;ll reply with a clear proposal within two working days.</p>
-        <a class="btn btn-glow path-cta" href="#brief">Next: tell me about you</a>
-      </div>
-    </div>
-
-    <!-- ============ BRIEF: a short conversation ============ -->
-    <form class="brief" id="brief" novalidate
-          data-subject="New request from tamenso.com" data-path="Your path" data-none="(no door chosen yet)">
-      <div class="brief-head reveal">
-        <div class="avatar" aria-hidden="true">E</div>
-        <div>
-          <p class="eyebrow">Two minutes</p>
-          <h3 class="brief-title">Let&#x27;s get to know each other</h3>
-          <p class="brief-intro">A few quick questions so I can prepare something useful for you. Only your name and email (*) are needed; the rest helps.</p>
-        </div>
-      </div>
-
-      <div class="q reveal">
-        <p class="bubble"><label for="f-name">First of all, what&#x27;s your name? <span class="req" title="Required">*</span></label></p>
-        <input class="answer" id="f-name" name="name" data-label="Name" autocomplete="name" required placeholder="Your name">
-      </div>
-
-      <div class="q reveal">
-        <p class="bubble"><label for="f-company">Nice to meet you. What&#x27;s your business called, and what does it do?</label></p>
-        <div class="row2">
-          <input class="answer" id="f-company" name="company" data-label="Business" autocomplete="organization" placeholder="Business name">
-          <select class="answer" name="sector" data-label="Sector" aria-label="Sector">
-            <option value="">Sector</option>
-            <option>Food service</option><option>Hospitality</option><option>Design &amp; architecture</option><option>Fashion &amp; creative</option><option>Other</option>
-          </select>
-        </div>
-      </div>
-
-      <fieldset class="q reveal">
-        <legend class="bubble">How many people work there?</legend>
-        <div class="chips-row"><label class="chip"><input type="radio" data-label="Team size" name="size" value="Just me"><span>Just me</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="2–9"><span>2–9</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="10–49"><span>10–49</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="50–249"><span>50–249</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="250+"><span>250+</span></label></div>
-      </fieldset>
-
-      <div class="q reveal">
-        <p class="bubble"><label for="f-city">Where are you based?</label></p>
-        <input class="answer" id="f-city" name="city" data-label="Location" autocomplete="address-level2" placeholder="City, country">
-      </div>
-
-      <fieldset class="q reveal">
-        <legend class="bubble">Do you already use AI at work?</legend>
-        <div class="chips-row"><label class="chip"><input type="radio" data-label="Uses AI" name="ai" value="Not yet"><span>Not yet</span></label><label class="chip"><input type="radio" data-label="Uses AI" name="ai" value="A little"><span>A little</span></label><label class="chip"><input type="radio" data-label="Uses AI" name="ai" value="Every day"><span>Every day</span></label></div>
-      </fieldset>
-
-      <div class="q reveal">
-        <p class="bubble"><label for="f-needs">Now the important part: what takes too much time, or what would you love to change?</label></p>
-        <textarea class="answer" id="f-needs" name="needs" data-label="Needs" rows="5" placeholder="For example: I answer the same booking emails every day, and I&#x27;d like a website in English and Italian…"></textarea>
-      </div>
-
-      <fieldset class="q reveal">
-        <legend class="bubble">When would you like to start?</legend>
-        <div class="chips-row"><label class="chip"><input type="radio" data-label="Start" name="when" value="As soon as possible"><span>As soon as possible</span></label><label class="chip"><input type="radio" data-label="Start" name="when" value="In the next 3 months"><span>In the next 3 months</span></label><label class="chip"><input type="radio" data-label="Start" name="when" value="Just exploring"><span>Just exploring</span></label></div>
-      </fieldset>
-
-      <div class="q reveal">
-        <p class="bubble"><label for="f-email">Last one: how can I reach you? <span class="req" title="Required">*</span></label></p>
-        <div class="row2">
-          <input class="answer" id="f-email" name="email" data-label="Email" type="email" autocomplete="email" required placeholder="Your email">
-          <input class="answer" name="phone" data-label="Phone" type="tel" autocomplete="tel" placeholder="Phone (optional)" aria-label="Phone (optional)">
-        </div>
-      </div>
-
-      <div class="send reveal">
-        <p class="privacy">I&#x27;ll only use this to reply to you. Nothing is stored on this site.</p>
-        <button class="btn btn-glow send-btn" type="submit"><span>Send to Eabha</span><span class="arr" aria-hidden="true">→</span></button>
-        <p class="form-error" role="alert" hidden>Just your name and a valid email, please, so I can reply.</p>
-        <p class="thanks" role="status" hidden>Thank you! Your email app should open with everything filled in; just press send. If it doesn&#x27;t, write to eabha@tamenso.com.</p>
-      </div>
-    </form>
-
-    <div class="pilot reveal">
-      <p><strong>Pilot places open.</strong> A few first businesses get a reduced rate in exchange for an honest case study.</p>
-      <a class="btn btn-ink" href="#contact">Ask for a pilot place</a>
     </div>
   </section>
 
   <!-- ============ ACADEMY ============ -->
   <section class="academy" id="academy" aria-labelledby="academy-h">
-    <div class="academy-inner">
-      <div class="section-head left reveal">
-        <p class="eyebrow">Táménso Academy · free lessons, coming soon</p>
+    <div class="wrap academy-grid">
+      <div class="academy-head reveal">
+        <p class="label">Táménso Academy · free lessons, coming soon</p>
         <h2 id="academy-h">Learn Claude, in your language</h2>
         <p class="intro">The best material on AI is in English and written for developers. Táménso Academy turns it into short, free lessons for small businesses: plain language, real tasks, in Italian, French and English.</p>
         <div class="ctas">
           <a class="btn btn-ink" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">Watch on Instagram</a>
-          <a class="btn btn-line" href="mailto:eabha@tamenso.com?subject=Academy%20lessons">Get new lessons by email</a>
+          <a class="link-arrow" href="mailto:eabha@tamenso.com?subject=Academy%20lessons">Get new lessons by email <span aria-hidden="true">→</span></a>
         </div>
-        <a class="video-frame" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">
-          <span class="vf-tag">Lesson 01 · Coming soon</span>
-          <span class="vf-play" aria-hidden="true"></span>
-          <span class="vf-title">What AI can and can&#x27;t do for you</span>
-          <span class="vf-bar" aria-hidden="true"><i></i></span>
-        </a>
+        <div class="build">
+          <p class="label">Built in public</p>
+          <p>Every week: one useful thing AI can do for a small business, shown step by step, in Italian, French and English.</p>
+          <a class="handle" href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">@tamenso.build <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <ol class="modules">
-        <li class="reveal mod-soon"><span class="mod-n">01</span><div><h3>What AI can and can&#x27;t do for you <span class="soon">Coming soon</span></h3><p>A clear picture, without hype, of where it saves time and where it doesn&#x27;t.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">02</span><div><h3>Asking well <span class="soon">Coming soon</span></h3><p>How to brief Claude like a good colleague, with context, examples and a clear result.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">03</span><div><h3>Your company&#x27;s knowledge, in one place <span class="soon">Coming soon</span></h3><p>Projects, documents and instructions so answers sound like your business.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">04</span><div><h3>Connecting your tools <span class="soon">Coming soon</span></h3><p>Email, calendar, shared drives and CRM, linked so the assistant can act, not just answer.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">05</span><div><h3>Automating a weekly task <span class="soon">Coming soon</span></h3><p>From a repetitive job to a routine that runs on its own, step by step.</p></div></li>
-        <li class="reveal mod-soon"><span class="mod-n">06</span><div><h3>Using AI responsibly <span class="soon">Coming soon</span></h3><p>Data, privacy, checking results, and what the AI Act asks of you.</p></div></li>
+      <ol class="lessons">
+        <li class="reveal"><span class="l-n">01</span><div><h3>What AI can and can&#x27;t do for you</h3><p>A clear picture, without hype, of where it saves time and where it doesn&#x27;t.</p></div><span class="soon">Coming soon</span></li>
+        <li class="reveal"><span class="l-n">02</span><div><h3>Asking well</h3><p>How to brief Claude like a good colleague, with context, examples and a clear result.</p></div><span class="soon">Coming soon</span></li>
+        <li class="reveal"><span class="l-n">03</span><div><h3>Your company&#x27;s knowledge, in one place</h3><p>Projects, documents and instructions so answers sound like your business.</p></div><span class="soon">Coming soon</span></li>
+        <li class="reveal"><span class="l-n">04</span><div><h3>Connecting your tools</h3><p>Email, calendar, shared drives and CRM, linked so the assistant can act, not just answer.</p></div><span class="soon">Coming soon</span></li>
+        <li class="reveal"><span class="l-n">05</span><div><h3>Automating a weekly task</h3><p>From a repetitive job to a routine that runs on its own, step by step.</p></div><span class="soon">Coming soon</span></li>
+        <li class="reveal"><span class="l-n">06</span><div><h3>Using AI responsibly</h3><p>Data, privacy, checking results, and what the AI Act asks of you.</p></div><span class="soon">Coming soon</span></li>
       </ol>
     </div>
-    <p class="disclaimer">Built from official documentation and reputable sources, rewritten and tested for small businesses. Táménso is independent and not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</p>
-  </section>
-
-  <!-- ============ BUILD IN PUBLIC ============ -->
-  <section class="build" aria-labelledby="build-h">
-    <div class="build-text reveal">
-      <p class="eyebrow">Built in public</p>
-      <h2 id="build-h">Follow the build</h2>
-      <p>Every week: one useful thing AI can do for a small business, shown step by step, in Italian, French and English.</p>
-      <a class="handle" href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">@tamenso.build <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="tiles">
-      <a class="tile t1" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>1 task · 10 minutes · saved every week</span></a>
-      <a class="tile t2" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>Prompt of the week</span></a>
-      <a class="tile t3" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank"><svg class="tile-mark" aria-hidden="true"><use href="#mark"/></svg><span>Before → after</span></a>
-    </div>
+    <p class="wrap disclaimer">Built from official documentation and reputable sources, rewritten and tested for small businesses. Táménso is independent and not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</p>
   </section>
 
   <!-- ============ ABOUT ============ -->
   <section class="about" id="about" aria-labelledby="about-h">
-    <div class="about-arch reveal" aria-hidden="true">
-      <span class="aa-weave"></span><span class="aa-grain"></span><span class="aa-floor"></span>
-      <span class="aa-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <svg class="about-mark"><use href="#mark"/></svg>
-    </div>
-    <div class="about-text reveal">
-      <p class="eyebrow">About</p>
-      <h2 id="about-h">Eabha Cullinane</h2>
-      <p>I&#x27;m based in Paris. I build AI tools and automations, and I&#x27;ve seen how much time a small team gets back when the setup is done right and documented clearly.</p>
-      <p>I studied management at NOVA SBE in Lisbon and Université Paris-Dauphine. I work in English, French and Italian.</p>
+    <div class="wrap about-grid">
+      <p class="label">About</p>
+      <div class="about-text reveal">
+        <h2 id="about-h">Eabha Cullinane</h2>
+        <p class="about-lead">I&#x27;m based in Paris. I build AI tools and automations, and I&#x27;ve seen how much time a small team gets back when the setup is done right and documented clearly.</p>
+        <p>I studied management at NOVA SBE in Lisbon and Université Paris-Dauphine. I work in English, French and Italian.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
+  <!-- ============ QUESTIONS ============ -->
   <section class="faq" id="faq" aria-labelledby="faq-h">
-    <div class="faq-head reveal">
-      <p class="eyebrow">Questions</p>
-      <h2 id="faq-h">Before we talk</h2>
-    </div>
-    <div class="faq-list reveal">
-      <details class="qa"><summary><span>Do I need to be good with technology?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>No. Everything is explained in plain language and practised on your own tasks: your emails, quotes and bookings. If you can write an email, you can do this.</p></div></details>
-      <details class="qa"><summary><span>Why Claude?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Claude is the AI assistant I use every day and know in depth. It is good at writing, reading documents and following instructions, which covers most of a small business&#x27;s admin. If your team already uses another tool, tell me and we&#x27;ll look at it together. Táménso is independent and not affiliated with Anthropic.</p></div></details>
-      <details class="qa"><summary><span>Is everything online?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. Sessions happen by video call, so it works wherever your business is. I work in Italian, French and English.</p></div></details>
-      <details class="qa"><summary><span>What happens after the four months?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>You run it on your own. You keep the written guides and templates, and we have one check-in call to fix what isn&#x27;t working. If you later want something new, we can plan it together.</p></div></details>
-      <details class="qa"><summary><span>How much does it cost?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>It depends on the doors you choose. Send me your path and a few lines about your business, and I&#x27;ll reply with a clear proposal within two working days. A few pilot places are open at a reduced rate, in exchange for an honest case study.</p></div></details>
-      <details class="qa"><summary><span>What about my data and the AI Act?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>Your assistant is set up in your own account, so you keep control of your information and of who has access. We go through what not to share and how to check results. The sessions help your team build the AI literacy the AI Act asks for; they are not a compliance certificate.</p></div></details>
+    <div class="wrap faq-grid">
+      <div class="head reveal">
+        <p class="label">Questions</p>
+        <h2 id="faq-h">Before we talk</h2>
+      </div>
+      <div class="faq-list">
+        <details class="qa"><summary>Do I need to be good with technology?<i aria-hidden="true"></i></summary><p>No. Everything is explained in plain language and practised on your own tasks: your emails, quotes and bookings. If you can write an email, you can do this.</p></details>
+        <details class="qa"><summary>Why Claude?<i aria-hidden="true"></i></summary><p>Claude is the AI assistant I use every day and know in depth. It is good at writing, reading documents and following instructions, which covers most of a small business&#x27;s admin. If your team already uses another tool, tell me and we&#x27;ll look at it together. Táménso is independent and not affiliated with Anthropic.</p></details>
+        <details class="qa"><summary>Is everything online?<i aria-hidden="true"></i></summary><p>Yes. Sessions happen by video call, so it works wherever your business is. I work in Italian, French and English.</p></details>
+        <details class="qa"><summary>What happens after the four months?<i aria-hidden="true"></i></summary><p>You run it on your own. You keep the written guides and templates, and we have one check-in call to fix what isn&#x27;t working. If you later want something new, we can plan it together.</p></details>
+        <details class="qa"><summary>How much does it cost?<i aria-hidden="true"></i></summary><p>It depends on the doors you choose. Send me your path and a few lines about your business, and I&#x27;ll reply with a clear proposal within two working days. A few pilot places are open at a reduced rate, in exchange for an honest case study.</p></details>
+        <details class="qa"><summary>What about my data and the AI Act?<i aria-hidden="true"></i></summary><p>Your assistant is set up in your own account, so you keep control of your information and of who has access. We go through what not to share and how to check results. The sessions help your team build the AI literacy the AI Act asks for; they are not a compliance certificate.</p></details>
+      </div>
     </div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="contact-inner reveal">
-      <p class="eyebrow light">Contact</p>
-      <h2 id="contact-h">Let&#x27;s start with a conversation</h2>
-      <p>Tell me what your team does each week and what takes too long. We&#x27;ll start with a short online call. I reply within two working days.</p>
-      <nav class="bigdoors" aria-label="Choose your door. Combine the rooms.">
-        <a href="#offer" data-call="a"><span>I&#x27;m new to Claude</span><i aria-hidden="true"></i></a>
-        <a href="#offer" data-call="b"><span>I already use Claude</span><i aria-hidden="true"></i></a>
-        <a href="#offer" data-call="c"><span>I want to grow my business</span><i aria-hidden="true"></i></a>
-      </nav>
-      <p class="or">or write to me directly</p>
-      <a class="mail" href="mailto:eabha@tamenso.com?subject=Hello%20T%C3%A1m%C3%A9nso">eabha@tamenso.com</a>
+  <!-- ============ CONTACT: choose your door, then a short brief ============ -->
+  <section class="contact" id="contact" aria-labelledby="offer-h">
+    <div class="wrap">
+      <div class="head reveal" id="offer">
+        <p class="label">Your path</p>
+        <h2 id="offer-h">Choose your door. Combine the rooms.</h2>
+        <p class="intro">Every business starts somewhere different. Open the doors that fit you and pick what you need; the price is built around your combination.</p>
+      </div>
+
+      <div class="pdoors">
+        <div class="pdoor reveal" data-door="a">
+          <span class="pd-arch" aria-hidden="true"><i></i></span>
+          <h3>I&#x27;m new to Claude</h3>
+          <p class="pdoor-sub">Start from zero, at your pace</p>
+          <p class="pick">Pick one level · each includes the one before</p>
+          <ul class="opts" role="list">
+            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">Set up my account together</span><span class="opt-hint">One session: account, first project, first useful task</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">First steps</span><span class="opt-hint">A few sessions to build the daily habits. Includes the account set-up</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">Full support</span><span class="opt-hint">The four-month programme, until you can run it on your own. Includes everything above</span></button></li>
+          </ul>
+        </div>
+        <div class="pdoor reveal" data-door="b">
+          <span class="pd-arch" aria-hidden="true"><i></i></span>
+          <h3>I already use Claude</h3>
+          <p class="pdoor-sub">Make it work for you every day</p>
+          <p class="pick">Pick any · combine with other doors</p>
+          <ul class="opts" role="list">
+            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">An assistant for my business</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">Automations for daily tasks</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">Connect my tools</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">A session on one problem</span></button></li>
+          </ul>
+        </div>
+        <div class="pdoor reveal" data-door="c">
+          <span class="pd-arch" aria-hidden="true"><i></i></span>
+          <h3>I want to grow my business</h3>
+          <p class="pdoor-sub">Find new clients, build your presence, automate your outreach</p>
+          <p class="pick">Pick any · combine with other doors</p>
+          <ul class="opts" role="list">
+            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">Automated outreach to new clients</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">A stronger LinkedIn presence</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">A website</span></button></li>
+            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">Brand visuals &amp; logo</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="path-panel" aria-live="polite" data-subject="My Táménso path" data-hello="Hello Eabha, here is the path I&#x27;d like:">
+        <div class="path-head">
+          <div class="path-top"><p class="label">Your path <span class="path-count" hidden></span></p><button type="button" class="path-reset" hidden>Start over</button></div>
+          <p class="path-empty">Open a door to start building your path.</p>
+          <ol class="path-list"></ol>
+        </div>
+        <div class="path-side">
+          <p class="path-note">Prices depend on your combination. Tell me a little about your business and I&#x27;ll reply with a clear proposal within two working days.</p>
+          <a class="link-arrow light" href="#brief">Next: tell me about you <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <form class="brief" id="brief" novalidate data-subject="New request from tamenso.com" data-path="Your path" data-none="(no door chosen yet)">
+        <div class="brief-head reveal">
+          <p class="label">Two minutes</p>
+          <h3 id="contact-h">Let&#x27;s get to know each other</h3>
+          <p>A few quick questions so I can prepare something useful for you. Only your name and email (*) are needed; the rest helps.</p>
+        </div>
+
+        <div class="q">
+          <label for="f-name">First of all, what&#x27;s your name? <span class="req" title="Required">*</span></label>
+          <input class="answer" id="f-name" name="name" data-label="Name" autocomplete="name" required placeholder="Your name">
+        </div>
+        <div class="q">
+          <label for="f-company">Nice to meet you. What&#x27;s your business called, and what does it do?</label>
+          <div class="row2">
+            <input class="answer" id="f-company" name="company" data-label="Business" autocomplete="organization" placeholder="Business name">
+            <select class="answer" name="sector" data-label="Sector" aria-label="Sector">
+              <option value="">Sector</option>
+              <option>Food service</option><option>Hospitality</option><option>Design &amp; architecture</option><option>Fashion &amp; creative</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="q">
+          <legend>How many people work there?</legend>
+          <div class="chips"><label class="chip"><input type="radio" data-label="Team size" name="size" value="Just me"><span>Just me</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="2–9"><span>2–9</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="10–49"><span>10–49</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="50–249"><span>50–249</span></label><label class="chip"><input type="radio" data-label="Team size" name="size" value="250+"><span>250+</span></label></div>
+        </fieldset>
+        <div class="q">
+          <label for="f-city">Where are you based?</label>
+          <input class="answer" id="f-city" name="city" data-label="Location" autocomplete="address-level2" placeholder="City, country">
+        </div>
+        <fieldset class="q">
+          <legend>Do you already use AI at work?</legend>
+          <div class="chips"><label class="chip"><input type="radio" data-label="Uses AI" name="ai" value="Not yet"><span>Not yet</span></label><label class="chip"><input type="radio" data-label="Uses AI" name="ai" value="A little"><span>A little</span></label><label class="chip"><input type="radio" data-label="Uses AI" name="ai" value="Every day"><span>Every day</span></label></div>
+        </fieldset>
+        <div class="q q-wide">
+          <label for="f-needs">Now the important part: what takes too much time, or what would you love to change?</label>
+          <textarea class="answer" id="f-needs" name="needs" data-label="Needs" rows="5" placeholder="For example: I answer the same booking emails every day, and I&#x27;d like a website in English and Italian…"></textarea>
+        </div>
+        <fieldset class="q">
+          <legend>When would you like to start?</legend>
+          <div class="chips"><label class="chip"><input type="radio" data-label="Start" name="when" value="As soon as possible"><span>As soon as possible</span></label><label class="chip"><input type="radio" data-label="Start" name="when" value="In the next 3 months"><span>In the next 3 months</span></label><label class="chip"><input type="radio" data-label="Start" name="when" value="Just exploring"><span>Just exploring</span></label></div>
+        </fieldset>
+        <div class="q">
+          <label for="f-email">Last one: how can I reach you? <span class="req" title="Required">*</span></label>
+          <div class="row2">
+            <input class="answer" id="f-email" name="email" data-label="Email" type="email" autocomplete="email" required placeholder="Your email">
+            <input class="answer" name="phone" data-label="Phone" type="tel" autocomplete="tel" placeholder="Phone (optional)" aria-label="Phone (optional)">
+          </div>
+        </div>
+        <div class="send">
+          <button class="btn btn-rust" type="submit">Send to Eabha <span aria-hidden="true">→</span></button>
+          <p class="privacy">I&#x27;ll only use this to reply to you. Nothing is stored on this site.</p>
+          <p class="form-error" role="alert" hidden>Just your name and a valid email, please, so I can reply.</p>
+          <p class="thanks" role="status" hidden>Thank you! Your email app should open with everything filled in; just press send. If it doesn&#x27;t, write to eabha@tamenso.com.</p>
+        </div>
+      </form>
+
+      <div class="closing">
+        <p class="pilot"><strong>Pilot places open.</strong> A few first businesses get a reduced rate in exchange for an honest case study.</p>
+        <p class="or">or write to me directly</p>
+        <a class="mail" href="mailto:eabha@tamenso.com?subject=Hello%20T%C3%A1m%C3%A9nso">eabha@tamenso.com</a>
+      </div>
     </div>
   </section>
 
 </main>
 
-
-<!-- ============ LESSON PLAYER ============ -->
-<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pl-title" hidden
-     data-copy="Copy" data-copied="Copied" data-before="Before" data-after="After"
-     data-example="Example" data-lesson="Lesson" data-next="Next lesson">
-  <div class="pl-shell">
-    <div class="pl-top">
-      <p class="pl-meta"><svg class="pl-mark" aria-hidden="true"><use href="#mark"/></svg><span id="pl-title"></span></p>
-      <button type="button" class="pl-close" aria-label="Close">×</button>
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-word">Táménso</p>
+      <p class="foot-tag">AI set-up, outreach and websites for small businesses</p>
     </div>
-    <div class="pl-bars" aria-hidden="true"></div>
-    <div class="pl-stage" aria-live="polite"></div>
-    <div class="pl-controls">
-      <button type="button" class="pl-btn pl-prev" aria-label="Previous">←</button>
-      <button type="button" class="pl-btn pl-toggle" aria-label="Pause" data-play="Play" data-pause="Pause"><span class="pl-icon"></span></button>
-      <button type="button" class="pl-btn pl-next" aria-label="Next">→</button>
-      <span class="pl-count"></span>
+    <nav class="foot-col" aria-label="Main">
+      <a href="#rooms">What I do</a><a href="#offer">Your path</a><a href="#academy">Academy</a><a href="#about">About</a>
+    </nav>
+    <div class="foot-col">
+      <a href="mailto:eabha@tamenso.com">eabha@tamenso.com</a>
+      <a href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">Instagram @tamenso.build</a>
+      <span><a href="/" hreflang="en">English</a> · <a href="/it/" hreflang="it">Italiano</a> · <a href="/fr/" hreflang="fr">Français</a></span>
     </div>
-  </div>
-</div>
-<script type="application/json" id="lessons-data">[{"id": "l1", "n": "01", "mins": 3, "title": "What AI can and can't do for you", "slides": [{"t": "title", "h": "What AI can and can't do for you", "p": "Three minutes to know where Claude saves you time, and where you stay in charge."}, {"t": "text", "h": "Think of a fast, well-read assistant for words", "p": "Claude reads, writes, summarises, translates and sorts text very well. Anything your team does with emails, documents and messages is a candidate."}, {"t": "list", "h": "Where it saves time this week", "items": ["Replies to the questions you answer every day", "Menus, product texts and posts in three languages", "First drafts of quotes and proposals", "Meeting notes turned into a to-do list"]}, {"t": "list", "h": "What it can't do on its own", "items": ["Know your prices, clients or stock unless you give them", "Be right every time: it can sound sure and still be wrong", "Decide for you: your judgement stays the last step"]}, {"t": "example", "h": "Treat it like a new colleague's draft", "p": "Read before you send. Check numbers, names, dates and anything you would be embarrassed to get wrong.", "ex": "40 supplier emails → a one-page summary of what's late, what changed and what needs an answer. You check the summary in 5 minutes instead of reading for an hour."}, {"t": "prompt", "h": "Try it", "p": "Paste a few real emails you received this week and use this:", "prompt": "Here are 5 emails I received this week. Group them by topic, tell me which ones need an answer today, and draft a short, friendly and professional reply for each."}, {"t": "end", "h": "In one line", "p": "Claude drafts, sorts and translates; you check and decide. Next: how to ask well."}]}, {"id": "l2", "n": "02", "mins": 3, "title": "Asking well", "slides": [{"t": "title", "h": "Asking well", "p": "The quality of the answer depends on the quality of the request. Here is how to brief Claude like a good colleague."}, {"t": "list", "h": "A good request has four parts", "items": ["Context: who you are and who it's for", "Task: what you want, exactly", "Limits: length, tone, language", "An example of what good looks like"]}, {"t": "compare", "h": "Before and after", "before": "Write a menu description.", "after": "I run a family trattoria in Bologna. Write 3 menu descriptions (max 20 words each) for our tagliatelle al ragù, in Italian and English. Warm, not fancy. Here's one we like: “Our nonna's Sunday ragù, slow-cooked for six hours.”"}, {"t": "text", "h": "Then talk back", "p": "The first answer is a starting point. Say “shorter”, “more formal”, “give me three options” or “keep the second one and change the ending”. Two or three rounds usually get you there."}, {"t": "list", "h": "Small habits that help", "items": ["Paste the real material: the email, the price list, the notes", "Ask it to ask you questions if something is missing", "Say what to avoid, not only what you want"]}, {"t": "prompt", "h": "Try it", "p": "Pick one text you write often and fill in the brackets:", "prompt": "I run [your business] in [city]. Write [what] for [who], in [language], max [length]. The tone should be [tone]. Here is an example we like: [paste]. Before you start, ask me anything you need to know."}, {"t": "end", "h": "In one line", "p": "Context, task, limits, example, then refine together. Next: give Claude your company's knowledge once."}]}, {"id": "l3", "n": "03", "mins": 3, "title": "Your company's knowledge, in one place", "slides": [{"t": "title", "h": "Your company's knowledge, in one place", "p": "Stop re-explaining your business in every chat."}, {"t": "text", "h": "Projects: a room for each part of your work", "p": "In Claude, a Project holds documents and instructions you set once. Every conversation inside it already knows them."}, {"t": "list", "h": "What to put inside", "items": ["Price list, opening hours, policies", "Your most frequent questions and good answers", "Examples of texts in your tone of voice", "Menu, catalogue or service descriptions"]}, {"t": "example", "h": "Write the instructions once", "p": "Short, clear rules work best.", "ex": "You answer as the team of Trattoria Da Giulia. Reply in the customer's language. Be warm and brief. Never confirm a booking yourself: suggest times and say we will confirm within the hour."}, {"t": "list", "h": "Keep it useful", "items": ["One project per area: customers, suppliers, marketing", "Update the documents when prices or hours change", "Keep private data out of it unless your plan and policy allow it"]}, {"t": "prompt", "h": "Try it", "p": "Create a project called “Customer replies”, add your FAQ and price list, paste the instructions above, then test it with a real message:", "prompt": "A customer wrote this: [paste]. Draft our reply using the project's information. Tell me if anything is missing from our documents."}, {"t": "end", "h": "In one line", "p": "Set up your knowledge once, and every answer starts from your business. That's the base for everything that follows."}]}]</script>
-
-<footer class="site-footer">
-  <div class="foot-brand">
-    <svg class="foot-mark" aria-hidden="true"><use href="#mark"/></svg>
-    <div><p class="foot-word">Táménso</p><p class="foot-tag">AI set-up, outreach and websites for small businesses</p></div>
-  </div>
-  <nav class="foot-col" aria-label="Main">
-    <a href="#rooms">What I do</a><a href="#offer">Your path</a><a href="#academy">Academy</a><a href="#about">About</a>
-  </nav>
-  <div class="foot-col">
-    <a href="mailto:eabha@tamenso.com">eabha@tamenso.com</a>
-    <a href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">Instagram @tamenso.build</a>
-    <span class="foot-langs"><a href="/" hreflang="en">English</a> · <a href="/it/" hreflang="it">Italiano</a> · <a href="/fr/" hreflang="fr">Français</a></span>
-  </div>
-  <div class="foot-base">
-    <span>© <span id="year">2026</span> Táménso · Eabha Cullinane EI · Paris</span>
-    <a href="/mentions-legales.html">Legal notice</a>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> Táménso · Eabha Cullinane EI · Paris</span>
+      <a href="/mentions-legales.html">Legal notice</a>
+    </div>
   </div>
 </footer>
-<a class="float-cta" href="#offer" hidden>Find your path</a>
-
-<script src="/script.js" defer></script>
+<script src="/script.js?v=3" defer></script>
 </body>
 </html>
