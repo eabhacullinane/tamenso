@@ -1103,3 +1103,14 @@ body.pl-open .float-cta { display: none !important; }
 /* Readability (Dec 2026): no hairline text; body copy one step heavier and a touch larger */
 .hero .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); }
 .stat figcaption, .room p, .steps p, .modules p, .about p, .contact p, .sec-list span, .sec-note, .card p:last-child, .qa-a p { font-size: max(1rem, 1em); }
+
+/* Language suggestion (Dec 2026): a slim line at the very top, only when the browser prefers another of our languages */
+.lang-hint {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 36px;
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  background: #F2CB8E; color: #2A231C; font-size: .85rem; letter-spacing: .01em;
+}
+.lang-hint a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+.lang-hint button { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: none; color: inherit; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.has-lang-hint .site-nav { top: 36px; }
+.has-lang-hint .home .site-nav, .has-lang-hint body.home .site-nav { top: 36px; }

@@ -16,6 +16,37 @@
     });
   } catch (e) {}
 
+  // Suggest the visitor's own language (never redirects). Hidden once they pick a language or close it.
+  (function () {
+    var page = (root.getAttribute('lang') || 'en').slice(0, 2);
+    var T = {
+      it: { q: 'Leggi in italiano?', yes: 'Sì', close: 'Chiudi', href: '/it/' },
+      fr: { q: 'Lire en français ?', yes: 'Oui', close: 'Fermer', href: '/fr/' },
+      en: { q: 'Read in English?', yes: 'Yes', close: 'Close', href: '/' }
+    };
+    var chosen = null;
+    try { chosen = localStorage.getItem('tamenso-lang') || sessionStorage.getItem('tamenso-lang-dismissed'); } catch (e) {}
+    if (chosen) return;
+    var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'])
+      .map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+    var want = null;
+    for (var i = 0; i < prefs.length; i++) { if (T[prefs[i]]) { want = prefs[i]; break; } }
+    if (!want || want === page) return;
+    var t = T[want];
+    var bar = document.createElement('div');
+    bar.className = 'lang-hint';
+    bar.setAttribute('lang', want);
+    bar.innerHTML = '<span>' + t.q + '</span> <a href="' + t.href + '" hreflang="' + want + '">' + t.yes + ' →</a>' +
+      '<button type="button" aria-label="' + t.close + '">×</button>';
+    document.body.appendChild(bar);
+    root.classList.add('has-lang-hint');
+    bar.querySelector('a').addEventListener('click', function () { try { localStorage.setItem('tamenso-lang', want); } catch (e) {} });
+    bar.querySelector('button').addEventListener('click', function () {
+      bar.remove(); root.classList.remove('has-lang-hint');
+      try { sessionStorage.setItem('tamenso-lang-dismissed', '1'); } catch (e) {}
+    });
+  })();
+
   // Header: light text over the dark hero, stone bar once past it
   var bar = document.querySelector('.site-nav');
   var hero = document.getElementById('hero');
