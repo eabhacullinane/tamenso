@@ -126,48 +126,46 @@
     </div>
   </section>
 
-  <!-- ============ ROOMS ============ -->
-  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+  <!-- ============ WHAT I DO: one message, four examples ============ -->
+  <section class="wid" id="rooms" aria-labelledby="rooms-h">
     <div class="section-head reveal">
-      <p class="eyebrow">{{rooms.eyebrow}}</p>
-      <h2 id="rooms-h">{{rooms.title}}</h2>
-      <p class="intro">{{rooms.intro}}</p>
+      <p class="eyebrow">{{wid.eyebrow}}</p>
+      <h2 id="rooms-h">{{wid.title}}</h2>
+      <p class="intro wid-lede">{{wid.lede}}</p>
     </div>
-    <div class="room-grid room-grid-3">
-      <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">01</span><span class="tag tag-open">{{rooms.pilot}}</span></div>
-        <h3>{{rooms.r1.title}}</h3>
-        <p>{{rooms.r1.text}}</p>
-      </article>
-      <article class="room reveal tilt">
-        <div class="room-top"><span class="room-n">02</span><span class="tag tag-open">{{rooms.pilot}}</span></div>
-        <h3>{{rooms.r3.title}}</h3>
-        <p>{{rooms.r3.text}}</p>
-      </article>
-      <article class="room room-closed reveal tilt">
-        <div class="room-top"><span class="room-n">03</span><span class="tag tag-later">{{rooms.later}}</span></div>
-        <div class="closed-door" aria-hidden="true"><span class="cd-leaf"></span><span class="cd-light"></span></div>
-        <h3>{{rooms.r4.title}}</h3>
-        <p>{{rooms.r4.text}}</p>
-      </article>
-    </div>
-  </section>
-
-
-  <!-- ============ IN PRACTICE ============ -->
-  <section class="practice" aria-labelledby="practice-h">
-    <div class="section-head reveal">
-      <p class="eyebrow">{{ex.eyebrow}}</p>
-      <h2 id="practice-h">{{ex.title}}</h2>
-    </div>
-    <ol class="ex-list">
-      <li class="ex reveal"><p class="ex-b"><small>{{ex.before}}</small>{{ex.1.b}}</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>{{ex.after}}</small>{{ex.1.a}}</p></li>
-      <li class="ex reveal"><p class="ex-b"><small>{{ex.before}}</small>{{ex.2.b}}</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>{{ex.after}}</small>{{ex.2.a}}</p></li>
-      <li class="ex reveal"><p class="ex-b"><small>{{ex.before}}</small>{{ex.3.b}}</p><span class="ex-arrow" aria-hidden="true">→</span><p class="ex-a"><small>{{ex.after}}</small>{{ex.3.a}}</p></li>
+    <ol class="w-grid">
+        <li class="w-tile reveal">
+          <h3>{{wid.1.t}}</h3>
+          <p class="w-b">{{wid.1.b}}</p>
+          <span class="w-arrow" aria-hidden="true">↓</span>
+          <p class="w-a">{{wid.1.a}}</p>
+        </li>
+        <li class="w-tile reveal">
+          <h3>{{wid.2.t}}</h3>
+          <p class="w-b">{{wid.2.b}}</p>
+          <span class="w-arrow" aria-hidden="true">↓</span>
+          <p class="w-a">{{wid.2.a}}</p>
+        </li>
+        <li class="w-tile reveal">
+          <h3>{{wid.3.t}}</h3>
+          <p class="w-b">{{wid.3.b}}</p>
+          <span class="w-arrow" aria-hidden="true">↓</span>
+          <p class="w-a">{{wid.3.a}}</p>
+        </li>
+        <li class="w-tile reveal">
+          <h3>{{wid.4.t}}</h3>
+          <p class="w-b">{{wid.4.b}}</p>
+          <span class="w-arrow" aria-hidden="true">↓</span>
+          <p class="w-a">{{wid.4.a}}</p>
+        </li>
     </ol>
     <p class="ex-note">{{ex.note}}</p>
+    <div class="wid-close reveal">
+      <p class="wid-line">{{wid.line}}</p>
+      <a class="btn btn-ink" href="#offer">{{hero.cta1}}</a>
+      <span class="tag tag-open">{{rooms.pilot}}</span>
+    </div>
   </section>
-
 
   <!-- ============ BY SECTOR / BY PROBLEM ============ -->
   <section class="sectors" id="sectors" aria-labelledby="sectors-h">

@@ -274,5 +274,21 @@
   "ex.3.b": "Un devis qui prenait un après-midi",
   "ex.3.a": "un premier jet construit à partir de votre grille tarifaire et de l'e-mail du client, prêt à vérifier.",
   "cta.book": "Réserver un appel gratuit de 20 minutes",
-  "cta.wa": "Écrivez-moi sur WhatsApp"
+  "cta.wa": "Écrivez-moi sur WhatsApp",
+  "wid.eyebrow": "Ce que je fais",
+  "wid.title": "Votre entreprise, prête pour 2030.",
+  "wid.lede": "J'aide les petites entreprises à mettre l'IA au travail. Les tâches répétitives qui grignotent vos journées tournent toutes seules, et il vous reste du temps, à vous et à votre équipe, pour réfléchir, créer et vous développer.",
+  "wid.line": "Laissez à l'IA le travail ennuyeux. Je le mets en place avec vous.",
+  "wid.1.t": "Nouveaux clients",
+  "wid.1.b": "Écrire aux clients potentiels un par un",
+  "wid.1.a": "Des messages et des relances qui partent tout seuls. Vous répondez à ceux qui répondent.",
+  "wid.2.t": "Commandes",
+  "wid.2.b": "Des commandes qui arrivent par e-mail, téléphone et WhatsApp",
+  "wid.2.a": "Une seule liste qui se met à jour toute seule, avec les confirmations envoyées automatiquement.",
+  "wid.3.t": "Factures et dépenses",
+  "wid.3.b": "Une heure à trier factures et tickets",
+  "wid.3.a": "Cinq minutes pour vérifier un récapitulatif déjà prêt.",
+  "wid.4.t": "E-mails",
+  "wid.4.b": "40 e-mails fournisseurs",
+  "wid.4.a": "Un résumé d'une page : ce qui est en retard, ce qui a changé, ce qui attend une réponse."
 }

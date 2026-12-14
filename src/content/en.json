@@ -274,5 +274,21 @@
   "ex.3.b": "A quote that took an afternoon",
   "ex.3.a": "a first draft built from your price list and the client's email, ready for you to check.",
   "cta.book": "Book a free 20-minute call",
-  "cta.wa": "Message me on WhatsApp"
+  "cta.wa": "Message me on WhatsApp",
+  "wid.eyebrow": "What I do",
+  "wid.title": "Your business, ready for 2030.",
+  "wid.lede": "I help small businesses put AI to work. The recurring tasks that eat your day run on their own, so you and your team have time to think, create and grow.",
+  "wid.line": "Let AI take the boring work. I set it up with you.",
+  "wid.1.t": "New clients",
+  "wid.1.b": "Writing to potential clients one by one",
+  "wid.1.a": "Messages and follow-ups that go out on their own. You reply to the people who answer.",
+  "wid.2.t": "Orders",
+  "wid.2.b": "Orders arriving by email, phone and WhatsApp",
+  "wid.2.a": "One list that updates itself, with confirmations sent automatically.",
+  "wid.3.t": "Invoices & expenses",
+  "wid.3.b": "An hour sorting invoices and receipts",
+  "wid.3.a": "Five minutes checking a summary that's already prepared.",
+  "wid.4.t": "Emails",
+  "wid.4.b": "40 supplier emails",
+  "wid.4.a": "A one-page summary of what's late, what changed and what needs an answer."
 }
