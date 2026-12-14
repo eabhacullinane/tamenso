@@ -291,5 +291,7 @@
   "wid.4.t": "Emails",
   "wid.4.b": "40 supplier emails",
   "wid.4.a": "A one-page summary of what's late, what changed and what needs an answer.",
-  "wid.feel": "Feel ready. Feel up to date."
+  "wid.feel": "Feel ready. Feel up to date.",
+  "wid.without": "Without AI",
+  "wid.with": "With AI"
 }

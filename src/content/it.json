@@ -291,5 +291,7 @@
   "wid.4.t": "Email",
   "wid.4.b": "40 email dei fornitori",
   "wid.4.a": "Un riassunto di una pagina: cosa è in ritardo, cosa è cambiato, cosa richiede risposta.",
-  "wid.feel": "Sentirsi pronti. Sentirsi al passo con i tempi."
+  "wid.feel": "Sentirsi pronti. Sentirsi al passo con i tempi.",
+  "wid.without": "Senza IA",
+  "wid.with": "Con IA"
 }
