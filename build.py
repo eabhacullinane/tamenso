@@ -6,6 +6,7 @@ then run:   python3 build.py
 It writes index.html (English), it/index.html and fr/index.html.
 No dependencies: plain Python 3. Commit the generated files; GitHub Pages serves them.
 """
+import hashlib
 import html
 import json
 import re
@@ -50,7 +51,12 @@ def render(lang: str) -> str:
             return value
         return html.escape(value, quote=True)
 
-    return re.sub(r"\{\{\s*([\w.]+)\s*\}\}", sub, conditionals(TEMPLATE, content))
+    out = re.sub(r"\{\{\s*([\w.]+)\s*\}\}", sub, conditionals(TEMPLATE, content))
+    # Cache-busting: the file's fingerprint changes whenever it changes, so browsers fetch the new version
+    for name in ("styles.css", "script.js"):
+        tag = hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]
+        out = re.sub(r'(["\'])/' + re.escape(name) + r'(\?v=[^"\']*)?\1', r'\1/' + name + '?v=' + tag + r'\1', out)
+    return out
 
 
 def main() -> None:
