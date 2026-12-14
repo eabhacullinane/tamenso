@@ -274,6 +274,7 @@
   var scene = document.querySelector('.scene');
   if (scene && !reduce) {
     var setView = function (nx, ny) { // -1..1
+      window.__view = { nx: nx, ny: ny };
       scene.style.setProperty('--ry', (nx * 14).toFixed(2) + 'deg');
       scene.style.setProperty('--rx', (-ny * 8).toFixed(2) + 'deg');
     };
@@ -291,17 +292,26 @@
     }
   }
 
-  // Floating dust of light in the corridor
+  // The corridor of arches and its floating dust, drawn on ONE canvas.
+  // (Before Dec 2026 each arch was its own 3D layer: 14 moving layers made the page lag.)
   var canvas = document.querySelector('.dust');
-  if (canvas && !reduce) {
+  if (canvas) {
     var ctx = canvas.getContext('2d');
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var motes = [];
-    var W = 0, H = 0;
+    var tunnel = document.querySelector('.tunnel');
+    var motes = [], W = 0, H = 0, geo = null;
+    var P = 700, RINGS = 14, LOOP = 16000;
     var size = function () {
       W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var cs = getComputedStyle(tunnel).perspectiveOrigin.split(' ');
+      var tr = tunnel.getBoundingClientRect(), sr = scene.getBoundingClientRect();
+      geo = {
+        pox: parseFloat(cs[0]), poy: parseFloat(cs[1]),
+        sx: sr.left - tr.left + sr.width / 2, sy: sr.top - tr.top + sr.height / 2,
+        w: Math.max(220, Math.min(360, window.innerWidth * .26))
+      };
       var n = Math.round(Math.min(90, W * H / 14000));
       motes = [];
       for (var i = 0; i < n; i++) {
@@ -309,10 +319,51 @@
                      vx: (Math.random() - .5) * .15, vy: -Math.random() * .25 - .05, a: Math.random() * .6 + .15 });
       }
     };
-    var running = false;
-    var tick = function () {
-      if (!running) return;
-      ctx.clearRect(0, 0, W, H);
+    // opacity along the walk: 0 → .35 → .9 → .6 → 0 (same curve as the old CSS keyframes)
+    var KEYS = [[0, 0], [.12, .35], [.7, .9], [.92, .6], [1, 0]];
+    var alphaAt = function (f) {
+      for (var k = 1; k < KEYS.length; k++) if (f <= KEYS[k][0]) {
+        var a = KEYS[k - 1], b = KEYS[k];
+        return a[1] + (b[1] - a[1]) * (f - a[0]) / (b[0] - a[0]);
+      }
+      return 0;
+    };
+    var view = { nx: 0, ny: 0 };
+    var drawArches = function (t) {
+      var g = geo, v = window.__view || { nx: 0, ny: 0 };
+      view.nx += (v.nx - view.nx) * .06; view.ny += (v.ny - view.ny) * .06; // eased like the old .6s transition
+      var ry = view.nx * 14 * Math.PI / 180, rx = -view.ny * 8 * Math.PI / 180;
+      var list = [];
+      for (var i = 0; i < RINGS; i++) {
+        var f = ((t / LOOP) + i / RINGS) % 1;
+        if (reduce) f = (i / RINGS) * .9 + .05;
+        var z = -2600 + f * 3120;
+        if (reduce) z = -i * 180;
+        // rotate the arch centre with the steering (rotateY then rotateX), as the 3D scene did
+        var x = z * Math.sin(ry), z1 = z * Math.cos(ry);
+        var y = -z1 * Math.sin(rx), z2 = z1 * Math.cos(rx);
+        list.push({ x: x, y: y, z: z2, a: reduce ? .5 : alphaAt(f) });
+      }
+      list.sort(function (p, q) { return p.z - q.z; });
+      ctx.strokeStyle = '#F2CB8E';
+      for (var j = 0; j < list.length; j++) {
+        var r = list[j]; if (r.a <= .01) continue;
+        var s = P / (P - r.z);
+        var cx = g.pox + (g.sx + r.x - g.pox) * s, cy = g.poy + (g.sy + r.y - g.poy) * s;
+        var hw = g.w / 2 * s, hh = g.w * .71 * s;
+        var arcY = cy - hh + hw;
+        ctx.globalAlpha = r.a;
+        ctx.lineWidth = 1.5 * s;
+        ctx.beginPath();
+        ctx.moveTo(cx - hw, cy + hh);
+        ctx.lineTo(cx - hw, arcY);
+        ctx.arc(cx, arcY, hw, Math.PI, 0);
+        ctx.lineTo(cx + hw, cy + hh);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    };
+    var drawDust = function () {
       for (var i = 0; i < motes.length; i++) {
         var m = motes[i];
         m.x += m.vx; m.y += m.vy;
@@ -322,10 +373,18 @@
         ctx.arc(m.x, m.y, m.r, 0, 6.283);
         ctx.fill();
       }
-      requestAnimationFrame(tick);
+    };
+    var running = false;
+    var frame = function (t) {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      drawArches(t);
+      drawDust();
+      requestAnimationFrame(frame);
     };
     var setRunning = function (on) {
-      if (on && !running && !document.hidden) { running = true; requestAnimationFrame(tick); }
+      if (reduce) return;
+      if (on && !running && !document.hidden) { running = true; requestAnimationFrame(frame); }
       else if (!on) running = false;
     };
     var heroVisible = true;
@@ -335,9 +394,13 @@
       root.classList.toggle('tunnel-off', !heroVisible);
     }).observe(canvas);
     document.addEventListener('visibilitychange', function () { setRunning(heroVisible && !document.hidden); });
+    var rz;
+    window.addEventListener('resize', function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () { size(); if (reduce) { ctx.clearRect(0, 0, W, H); drawArches(0); } }, 120);
+    });
     size();
-    window.addEventListener('resize', size);
-    setRunning(true);
+    if (reduce) drawArches(0); else setRunning(true);
   }
 
   // 3D tilt + light on cards
