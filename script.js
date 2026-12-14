@@ -28,6 +28,22 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Hero text fades out before it reaches the header, so the two never overlap
+  var heroText = document.querySelector('.hero-text');
+  if (heroText && hero) {
+    var fadeQueued = false;
+    var fade = function () {
+      fadeQueued = false;
+      var y = window.scrollY;
+      if (y > hero.offsetHeight) return;
+      var top = heroText.offsetTop - 90;
+      var o = top > 0 ? Math.max(0, 1 - y / top) : 1;
+      heroText.style.opacity = o.toFixed(3);
+    };
+    window.addEventListener('scroll', function () { if (!fadeQueued) { fadeQueued = true; requestAnimationFrame(fade); } }, { passive: true });
+    fade();
+  }
+
 
   // Mobile menu
   var menuBtn = document.querySelector('.menu-btn');
@@ -64,7 +80,7 @@
     }
     document.addEventListener('keydown', openDoor, { once: true });
     window.addEventListener('wheel', openDoor, { once: true, passive: true });
-    setTimeout(openDoor, 6000); // opens on its own if nobody does
+    setTimeout(openDoor, 3000); // opens on its own if nobody does
   }
 
   // The three big doors in Contact: go to the doors and light the one chosen
@@ -262,26 +278,35 @@
                      vx: (Math.random() - .5) * .15, vy: -Math.random() * .25 - .05, a: Math.random() * .6 + .15 });
       }
     };
-    var visible = true;
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(canvas);
+    var running = false;
     var tick = function () {
-      if (visible) {
-        ctx.clearRect(0, 0, W, H);
-        for (var i = 0; i < motes.length; i++) {
-          var m = motes[i];
-          m.x += m.vx; m.y += m.vy;
-          if (m.y < -5) { m.y = H + 5; m.x = Math.random() * W; }
-          ctx.beginPath();
-          ctx.fillStyle = 'rgba(242,203,142,' + m.a + ')';
-          ctx.arc(m.x, m.y, m.r, 0, 6.283);
-          ctx.fill();
-        }
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.x += m.vx; m.y += m.vy;
+        if (m.y < -5) { m.y = H + 5; m.x = Math.random() * W; }
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(242,203,142,' + m.a + ')';
+        ctx.arc(m.x, m.y, m.r, 0, 6.283);
+        ctx.fill();
       }
       requestAnimationFrame(tick);
     };
+    var setRunning = function (on) {
+      if (on && !running && !document.hidden) { running = true; requestAnimationFrame(tick); }
+      else if (!on) running = false;
+    };
+    var heroVisible = true;
+    new IntersectionObserver(function (es) {
+      heroVisible = es[0].isIntersecting;
+      setRunning(heroVisible);
+      root.classList.toggle('tunnel-off', !heroVisible);
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', function () { setRunning(heroVisible && !document.hidden); });
     size();
     window.addEventListener('resize', size);
-    requestAnimationFrame(tick);
+    setRunning(true);
   }
 
   // 3D tilt + light on cards

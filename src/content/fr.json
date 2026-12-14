@@ -260,5 +260,6 @@
   "faq.a5": "Cela dépend des portes que vous choisissez. Envoyez-moi votre parcours et quelques lignes sur votre activité : je vous réponds avec une proposition claire sous deux jours ouvrés. Quelques places pilotes sont ouvertes à tarif réduit, en échange d'une étude de cas sincère.",
   "faq.q6": "Et mes données ? Et l'AI Act ?",
   "faq.a6": "Votre assistant est configuré dans votre propre compte : vous gardez la maîtrise de vos informations et des accès. Nous voyons ensemble ce qu'il ne faut pas partager et comment vérifier les résultats. Les séances aident votre équipe à acquérir la maîtrise de l'IA demandée par l'AI Act ; elles ne valent pas certificat de conformité.",
-  "intro.enter": "Ouvrez la porte"
+  "intro.enter": "Ouvrez la porte",
+  "rooms.pilot": "Places pilotes ouvertes"
 }
