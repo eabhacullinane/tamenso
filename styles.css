@@ -451,3 +451,42 @@ textarea.answer { resize: vertical; min-height: 8rem; line-height: 1.5; }
   .nav-links .pop .pop-a { color: var(--rust); }
   .nav-links .pop .pop-b { color: var(--ink); }
 }
+
+/* ---------------- The entrance (kept from v2): first visit per session ----------------
+   The light follows the pointer, the door opens on click, tap, key or scroll, then the curtain lifts. */
+.entrance { display: none; }
+.entering:not(.entered) .entrance {
+  position: fixed; inset: 0; z-index: 200; cursor: pointer;
+  display: grid; place-items: center; align-content: center; gap: 1.8rem;
+  --lx: 50%; --ly: 42%;
+  background: radial-gradient(circle min(70vw, 420px) at var(--lx) var(--ly), #3A2410 0%, transparent 70%), var(--night);
+  color: #F4ECDC;
+  transition: transform .9s cubic-bezier(.76, 0, .24, 1) .75s;
+}
+.entering:not(.entered) body { overflow: hidden; }
+.th-open .entrance { transform: translateY(-100%); }
+.th-door {
+  position: relative; width: 112px; height: 150px; perspective: 700px;
+  border: 2px solid #CDBB98; border-bottom: 0; border-radius: 999px 999px 0 0;
+  opacity: 0; animation: th-in 1s ease .1s forwards;
+}
+.th-door::after { content: ""; position: absolute; left: -16px; right: -16px; bottom: -2px; height: 2px; background: #CDBB98; }
+.th-light, .th-leaf { position: absolute; inset: 9px 9px 0; border-radius: 999px 999px 0 0; }
+.th-light {
+  background: radial-gradient(ellipse at 50% 35%, #F6D7A2, #D99A52 50%, #9A4A26);
+  box-shadow: 0 0 60px 10px #F2CB8E66; transition: transform 1s ease, box-shadow 1s ease;
+}
+.th-leaf {
+  background: repeating-linear-gradient(90deg, #0000 0 10px, #0000002e 10px 11px), linear-gradient(#4A3322, #2E2016);
+  transform-origin: 0 50%; transition: transform .6s cubic-bezier(.3, .7, .3, 1);
+  box-shadow: inset 0 0 0 1px #0006;
+}
+.th-leaf i { position: absolute; right: 12px; top: 58%; width: 7px; height: 7px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 8px var(--glow); }
+.entrance:hover .th-leaf { transform: rotateY(-22deg); }
+.th-open .entrance .th-leaf { transform: rotateY(-108deg); transition-duration: .9s; }
+.th-open .th-light { transform: scale(1.15); box-shadow: 0 0 140px 60px #F2CB8E88; }
+.th-word { font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 600; letter-spacing: -.045em; opacity: 0; animation: th-in .9s ease .5s forwards; }
+.th-hint { font-size: .85rem; letter-spacing: .02em; color: #A89878; opacity: 0; animation: th-in .8s ease 1.4s forwards, th-pulse 2.4s ease-in-out 2.2s infinite; }
+.th-open .th-word, .th-open .th-hint { transition: opacity .4s ease; opacity: 0 !important; animation: none; }
+@keyframes th-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes th-pulse { 50% { opacity: .45; } }

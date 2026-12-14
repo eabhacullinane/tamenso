@@ -16,6 +16,28 @@
     });
   } catch (e) {}
 
+  // ---------------- The entrance: light follows the pointer; click, tap, key or scroll opens the door ----------------
+  if (root.classList.contains('entering')) {
+    var ent = document.querySelector('.entrance');
+    var opened = false;
+    var openDoor = function () {
+      if (opened) return; opened = true;
+      root.classList.add('th-open');
+      setTimeout(function () { root.classList.add('entered'); }, 1700);
+    };
+    if (ent) {
+      if (window.matchMedia('(pointer: fine)').matches) ent.addEventListener('pointermove', function (e) {
+        ent.style.setProperty('--lx', e.clientX + 'px');
+        ent.style.setProperty('--ly', e.clientY + 'px');
+      });
+      ent.addEventListener('click', openDoor);
+    }
+    document.addEventListener('keydown', openDoor, { once: true });
+    window.addEventListener('wheel', openDoor, { once: true, passive: true });
+    window.addEventListener('touchmove', openDoor, { once: true, passive: true });
+    setTimeout(openDoor, 6000); // opens on its own if nobody does
+  }
+
   var nav = document.querySelector('.nav');
   var threshold = document.getElementById('hero');
 
