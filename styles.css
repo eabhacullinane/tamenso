@@ -1215,3 +1215,12 @@ body.pl-open .float-cta { display: none !important; }
 @media (max-width: 560px) { .w-tile { border-radius: 50% 50% 16px 16px / 4rem 4rem 16px 16px; padding-top: 3rem; } }
 .wid-feel { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); color: var(--rust); margin: .9rem 0 0; }
 .wid-feel + .wid-lede { margin-top: 1.3rem; }
+
+/* ---------------- Palette, Dec 2026: lighter and fresher; moss as the signature accent ---------------- */
+:root { --stone: #F7F3EC; --paper: #FFFFFF; --ink: #1E1914; --ink-2: #3B342B; --muted: #6F675B; --line: #1E19141a; }
+body { background: #F7F3EC !important; }
+.site-nav:not(.on-dark) { background: linear-gradient(#F7F3ECf5, #F7F3ECeb) !important; }
+.w-tile, .pdoor, .qa, .room { background: #FFFFFF !important; border-color: transparent !important; box-shadow: 0 1px 2px #1E19140d, 0 16px 36px -20px #2A231C33 !important; }
+
+.wid-feel { color: var(--moss); }
+.w-arrow { color: var(--moss); }
