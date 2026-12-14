@@ -15,13 +15,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamenso.com{{path}}">
 <meta property="og:locale" content="{{meta.locale}}">
-<meta property="og:image" content="https://tamenso.com/assets/img/door.webp">
-<meta name="theme-color" content="#191613">
+<meta name="theme-color" content="#14110E">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/marcellus-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/worksans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/img/door.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=4">
 <script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'no-motion':'motion')</script>
 <script type="application/ld+json">
 {
@@ -66,13 +63,24 @@
   <div class="threshold" id="hero">
     <section class="hero" aria-labelledby="hero-h">
       <div class="door" aria-hidden="true">
-        <img class="door-art" src="/assets/img/door.webp" alt="" width="800" height="800" fetchpriority="high" decoding="async">
+        <svg class="door-art" viewBox="0 0 800 800" width="800" height="800">
+          <defs>
+            <radialGradient id="halo" cx="400" cy="420" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2CB8E" stop-opacity=".34"/><stop offset=".55" stop-color="#D99A52" stop-opacity=".1"/><stop offset="1" stop-color="#D99A52" stop-opacity="0"/></radialGradient>
+            <linearGradient id="arch" x1="0" y1="185" x2="0" y2="592" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6D7A2"/><stop offset="1" stop-color="#E2AE6B"/></linearGradient>
+            <linearGradient id="inner" x1="0" y1="300" x2="0" y2="592" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D98A44"/><stop offset=".55" stop-color="#F0BE7C"/><stop offset="1" stop-color="#FFF4DF"/></linearGradient>
+            <linearGradient id="floor" x1="0" y1="592" x2="0" y2="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6D7A2" stop-opacity=".5"/><stop offset="1" stop-color="#F6D7A2" stop-opacity="0"/></linearGradient>
+          </defs>
+          <circle cx="400" cy="420" r="300" fill="url(#halo)"/>
+          <path d="M322 592 L478 592 L590 760 L210 760 Z" fill="url(#floor)"/>
+          <path d="M242 592 V350 A158 158 0 0 1 558 350 V592" fill="none" stroke="url(#arch)" stroke-width="13"/>
+          <path d="M322 592 V378 A78 78 0 0 1 478 378 V592 Z" fill="url(#inner)"/>
+        </svg>
         <span class="door-light"></span>
       </div>
       <div class="hero-text">
         <p class="kicker">{{hero.eyebrow}}</p>
         <h1 id="hero-h">Táménso</h1>
-        <p class="lede">{{hero.lede}}</p>
+        <p class="lede">{{hero.short}}</p>
         <div class="ctas">
           <a class="btn btn-rust" href="#offer">{{hero.cta1}}</a>
           <a class="link-arrow light" href="#academy">{{hero.cta2}} <span aria-hidden="true">→</span></a>
@@ -82,103 +90,62 @@
     </section>
   </div>
 
-  <!-- ============ WHAT I DO (why now · rooms · sectors) ============ -->
-  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+  <!-- ============ 2 · WHAT I DO (one row of cards, swipe sideways) ============ -->
+  <section class="chapter rooms" id="rooms" aria-labelledby="rooms-h">
     <div class="wrap">
-      <div class="why">
-        <p class="label">{{why.eyebrow}}</p>
-        <h2 class="why-title reveal">{{why.title}}</h2>
-        <dl class="stats">
-          <div class="stat reveal"><dt>{{why.s1.num}}</dt><dd>{{why.s1.text}}</dd></div>
-          <div class="stat reveal"><dt>{{why.s2.num}}</dt><dd>{{why.s2.text}}</dd></div>
-          <div class="stat reveal"><dt>{{why.s3.num}}</dt><dd>{{why.s3.text}}</dd></div>
-        </dl>
-        <p class="sources">{{why.srclabel}} <a href="{{why.srcurl}}" rel="noopener" target="_blank">{{why.srcname}}</a> · <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener" target="_blank">{{why.actname}}</a></p>
+      <div class="row-head">
+        <div>
+          <p class="label">{{rooms.eyebrow}}</p>
+          <h2 id="rooms-h">{{rooms.title}}</h2>
+        </div>
+        <div class="arrows" data-for="room-track">
+          <button type="button" class="arrow prev" aria-label="{{player.prev}}" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="arrow next" aria-label="{{player.next}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
+    </div>
+    <ul class="track" id="room-track" role="list">
+      <li class="card card-ink">
+        <p class="card-tag">01 · {{rooms.soon}}</p>
+        <h3>{{rooms.r1.title}}</h3>
+        <p>{{rooms.r1.text}}</p>
+      </li>
+      <li class="card card-stone">
+        <p class="card-tag">02 · {{rooms.soon}}</p>
+        <h3>{{rooms.r2.title}}</h3>
+        <p>{{rooms.r2.text}}</p>
+      </li>
+      <li class="card card-moss">
+        <p class="card-tag">03 · {{rooms.soon}}</p>
+        <h3>{{rooms.r3.title}}</h3>
+        <p>{{rooms.r3.text}}</p>
+      </li>
+      <li class="card card-line card-locked" id="sectors">
+        <p class="card-tag">04 · {{rooms.later}}</p>
+        <h3>{{rooms.r4.title}}</h3>
+        <p>{{rooms.r4.text}}</p>
+      </li>
+    </ul>
+  </section>
 
-      <div class="head reveal">
-        <p class="label">{{rooms.eyebrow}}</p>
-        <h2 id="rooms-h">{{rooms.title}}</h2>
-        <p class="intro">{{rooms.intro}}</p>
-      </div>
-
-      <ol class="room-list">
-        <li class="room reveal">
-          <span class="room-n">01</span>
-          <h3>{{rooms.r1.title}}</h3>
-          <div class="room-body">
-            <p>{{rooms.r1.text}}</p>
-            <ul><li>{{rooms.r1.b1}}</li><li>{{rooms.r1.b2}}</li><li>{{rooms.r1.b3}}</li></ul>
-            <p class="status">{{rooms.soon}}</p>
-          </div>
-        </li>
-        <li class="room reveal">
-          <span class="room-n">02</span>
-          <h3>{{rooms.r2.title}}</h3>
-          <div class="room-body">
-            <p>{{rooms.r2.text}}</p>
-            <ul><li>{{rooms.r2.b1}}</li><li>{{rooms.r2.b2}}</li><li>{{rooms.r2.b3}}</li></ul>
-            <p class="status">{{rooms.soon}}</p>
-          </div>
-        </li>
-        <li class="room reveal">
-          <span class="room-n">03</span>
-          <h3>{{rooms.r3.title}}</h3>
-          <div class="room-body">
-            <p>{{rooms.r3.text}}</p>
-            <ul><li>{{rooms.r3.b1}}</li><li>{{rooms.r3.b2}}</li><li>{{rooms.r3.b3}}</li></ul>
-            <p class="status">{{rooms.soon}}</p>
-          </div>
-        </li>
-        <li class="room room-later reveal">
-          <span class="room-n">04</span>
-          <h3>{{rooms.r4.title}}</h3>
-          <div class="room-body"><p>{{rooms.r4.text}} <span class="status">{{rooms.later}}</span></p></div>
-        </li>
+  <!-- ============ 3 · FOUR MONTHS ============ -->
+  <section class="chapter method" aria-labelledby="method-h">
+    <div class="wrap">
+      <p class="label">{{method.eyebrow}}</p>
+      <h2 id="method-h">{{method.title}}</h2>
+      <ol class="months">
+        <li class="reveal"><span class="m-n">1</span><p class="m-k">{{method.month}} 1</p><h3>{{method.m1.title}}</h3><p class="m-more">{{method.m1.text}}</p></li>
+        <li class="reveal"><span class="m-n">2</span><p class="m-k">{{method.month}} 2</p><h3>{{method.m2.title}}</h3><p class="m-more">{{method.m2.text}}</p></li>
+        <li class="reveal"><span class="m-n">3</span><p class="m-k">{{method.month}} 3</p><h3>{{method.m3.title}}</h3><p class="m-more">{{method.m3.text}}</p></li>
+        <li class="reveal is-last"><span class="m-n">4</span><p class="m-k">{{method.month}} 4</p><h3>{{method.m4.title}}</h3><p class="m-more">{{method.m4.text}}</p></li>
       </ol>
-
-      <div class="sectors reveal" id="sectors">
-        <div class="sec-intro">
-          <p class="label">{{sec.eyebrow}}</p>
-          <h3>{{sec.title}}</h3>
-          <p>{{sec.intro}}</p>
-        </div>
-        <div class="sec-col">
-          <h4>{{sec.bysector}}</h4>
-          <ul class="plain"><li>{{sec.s1.t}}</li><li>{{sec.s2.t}}</li><li>{{sec.s3.t}}</li><li>{{sec.s4.t}}</li></ul>
-        </div>
-        <div class="sec-col">
-          <h4>{{sec.byproblem}}</h4>
-          <ul class="flow"><li>{{sec.p1}}</li><li>{{sec.p2}}</li><li>{{sec.p3}}</li><li>{{sec.p4}}</li><li>{{sec.p5}}</li><li>{{sec.p6}}</li><li>{{sec.p7}}</li><li>{{sec.p8}}</li><li>{{sec.p9}}</li><li>{{sec.p10}}</li><li>{{sec.p11}}</li><li>{{sec.p12}}</li></ul>
-          <p class="note">{{sec.note}}</p>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ============ THE FOUR MONTHS ============ -->
-  <section class="method" aria-labelledby="method-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="label">{{method.eyebrow}}</p>
-        <h2 id="method-h">{{method.title}}</h2>
-      </div>
-      <div class="timeline">
-        <span class="tl-line" aria-hidden="true"><i></i></span>
-        <ol class="months">
-          <li class="reveal"><span class="m-n">{{method.month}} 1</span><h3>{{method.m1.title}}</h3><p>{{method.m1.text}}</p></li>
-          <li class="reveal"><span class="m-n">{{method.month}} 2</span><h3>{{method.m2.title}}</h3><p>{{method.m2.text}}</p></li>
-          <li class="reveal"><span class="m-n">{{method.month}} 3</span><h3>{{method.m3.title}}</h3><p>{{method.m3.text}}</p></li>
-          <li class="reveal is-last"><span class="m-n">{{method.month}} 4</span><h3>{{method.m4.title}}</h3><p>{{method.m4.text}}</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ACADEMY ============ -->
-  <section class="academy" id="academy" aria-labelledby="academy-h">
+  <!-- ============ 4 · ACADEMY ============ -->
+  <section class="chapter academy" id="academy" aria-labelledby="academy-h">
     <div class="wrap academy-grid">
-      <div class="academy-head reveal">
+      <div class="academy-head">
         <p class="label">{{academy.eyebrow}}</p>
         <h2 id="academy-h">{{academy.title}}</h2>
         <p class="intro">{{academy.intro}}</p>
@@ -186,43 +153,40 @@
           <a class="btn btn-ink" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">{{academy.cta2}}</a>
           <a class="link-arrow" href="mailto:eabha@tamenso.com?subject={{academy.mailsubject}}">{{academy.cta}} <span aria-hidden="true">→</span></a>
         </div>
-        <div class="build">
-          <p class="label">{{build.eyebrow}}</p>
-          <p>{{build.text}}</p>
-          <a class="handle" href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">@tamenso.build <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
       <ol class="lessons">
-        <li class="reveal"><span class="l-n">01</span><div><h3>{{academy.c1.title}}</h3><p>{{academy.c1.text}}</p></div><span class="soon">{{player.soon}}</span></li>
-        <li class="reveal"><span class="l-n">02</span><div><h3>{{academy.c2.title}}</h3><p>{{academy.c2.text}}</p></div><span class="soon">{{player.soon}}</span></li>
-        <li class="reveal"><span class="l-n">03</span><div><h3>{{academy.c3.title}}</h3><p>{{academy.c3.text}}</p></div><span class="soon">{{player.soon}}</span></li>
-        <li class="reveal"><span class="l-n">04</span><div><h3>{{academy.c4.title}}</h3><p>{{academy.c4.text}}</p></div><span class="soon">{{player.soon}}</span></li>
-        <li class="reveal"><span class="l-n">05</span><div><h3>{{academy.c5.title}}</h3><p>{{academy.c5.text}}</p></div><span class="soon">{{player.soon}}</span></li>
-        <li class="reveal"><span class="l-n">06</span><div><h3>{{academy.c6.title}}</h3><p>{{academy.c6.text}}</p></div><span class="soon">{{player.soon}}</span></li>
+        <li class="reveal"><span class="l-n">01</span><h3>{{academy.c1.title}}</h3></li>
+        <li class="reveal"><span class="l-n">02</span><h3>{{academy.c2.title}}</h3></li>
+        <li class="reveal"><span class="l-n">03</span><h3>{{academy.c3.title}}</h3></li>
+        <li class="reveal veiled"><span class="l-n">04</span><h3>{{academy.c4.title}}</h3></li>
+        <li class="reveal veiled"><span class="l-n">05</span><h3>{{academy.c5.title}}</h3></li>
+        <li class="reveal veiled"><span class="l-n">06</span><h3>{{academy.c6.title}}</h3></li>
       </ol>
     </div>
-    <p class="wrap disclaimer">{{academy.disclaimer}}</p>
+    <div class="wrap academy-foot">
+      <p><span class="soon">{{player.soon}}</span> {{build.text}} <a class="handle" href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">@tamenso.build ↗</a></p>
+      <p class="disclaimer">{{academy.disclaimer}}</p>
+    </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="about" id="about" aria-labelledby="about-h">
+  <!-- ============ 5 · ABOUT ============ -->
+  <section class="chapter about" id="about" aria-labelledby="about-h">
     <div class="wrap about-grid">
-      <p class="label">{{about.eyebrow}}</p>
-      <div class="about-text reveal">
+      <div>
+        <p class="label">{{about.eyebrow}}</p>
         <h2 id="about-h">{{about.title}}</h2>
+      </div>
+      <div class="about-text reveal">
         <p class="about-lead">{{about.p1}}</p>
-        <p>{{about.p2}}</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ QUESTIONS ============ -->
-  <section class="faq" id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq-grid">
-      <div class="head reveal">
-        <p class="label">{{faq.eyebrow}}</p>
-        <h2 id="faq-h">{{faq.title}}</h2>
-      </div>
+  <!-- ============ 6 · QUESTIONS ============ -->
+  <section class="chapter faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <p class="label">{{faq.eyebrow}}</p>
+      <h2 id="faq-h">{{faq.title}}</h2>
       <div class="faq-list">
         <details class="qa"><summary>{{faq.q1}}<i aria-hidden="true"></i></summary><p>{{faq.a1}}</p></details>
         <details class="qa"><summary>{{faq.q2}}<i aria-hidden="true"></i></summary><p>{{faq.a2}}</p></details>
@@ -234,125 +198,123 @@
     </div>
   </section>
 
-  <!-- ============ CONTACT: choose your door, then a short brief ============ -->
-  <section class="contact" id="contact" aria-labelledby="offer-h">
+  <!-- ============ 7 · CONTACT: choose your door, then one question at a time ============ -->
+  <section class="chapter contact" id="contact" aria-labelledby="offer-h">
     <div class="wrap">
-      <div class="head reveal" id="offer">
+      <div id="offer">
         <p class="label">{{paths.eyebrow}}</p>
         <h2 id="offer-h">{{paths.title}}</h2>
         <p class="intro">{{paths.intro}}</p>
       </div>
 
-      <div class="pdoors">
-        <div class="pdoor reveal" data-door="a">
-          <span class="pd-arch" aria-hidden="true"><i></i></span>
-          <h3>{{paths.a.title}}</h3>
-          <p class="pdoor-sub">{{paths.a.sub}}</p>
-          <p class="pick">{{paths.pickone}}</p>
-          <ul class="opts" role="list">
-            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.a.o1}}</span><span class="opt-hint">{{paths.a.h1}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.a.o2}}</span><span class="opt-hint">{{paths.a.h2}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.a.o3}}</span><span class="opt-hint">{{paths.a.h3}}</span></button></li>
-          </ul>
-        </div>
-        <div class="pdoor reveal" data-door="b">
-          <span class="pd-arch" aria-hidden="true"><i></i></span>
-          <h3>{{paths.b.title}}</h3>
-          <p class="pdoor-sub">{{paths.b.sub}}</p>
-          <p class="pick">{{paths.pickany}}</p>
-          <ul class="opts" role="list">
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o1}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o2}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o3}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o4}}</span></button></li>
-          </ul>
-        </div>
-        <div class="pdoor reveal" data-door="c">
-          <span class="pd-arch" aria-hidden="true"><i></i></span>
-          <h3>{{paths.c.title}}</h3>
-          <p class="pdoor-sub">{{paths.c.sub}}</p>
-          <p class="pick">{{paths.pickany}}</p>
-          <ul class="opts" role="list">
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o1}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o2}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o3}}</span></button></li>
-            <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o4}}</span></button></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="path-panel" aria-live="polite" data-subject="{{paths.mailsubject}}" data-hello="{{paths.mailhello}}">
-        <div class="path-head">
-          <div class="path-top"><p class="label">{{paths.yours}} <span class="path-count" hidden></span></p><button type="button" class="path-reset" hidden>{{paths.reset}}</button></div>
-          <p class="path-empty">{{paths.empty}}</p>
-          <ol class="path-list"></ol>
-        </div>
-        <div class="path-side">
-          <p class="path-note">{{paths.note}}</p>
-          <a class="link-arrow light" href="#brief">{{paths.cta}} <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-
-      <form class="brief" id="brief" novalidate data-subject="{{brief.mailsubject}}" data-path="{{paths.yours}}" data-none="{{brief.nopath}}">
-        <div class="brief-head reveal">
-          <p class="label">{{brief.eyebrow}}</p>
-          <h3 id="contact-h">{{brief.title}}</h3>
-          <p>{{brief.intro}}</p>
+      <div class="studio" data-stage="doors">
+        <!-- Stage 1: doors -->
+        <div class="stage stage-doors">
+          <div class="seg" role="tablist" aria-label="{{paths.title}}">
+            <button type="button" role="tab" class="seg-btn" id="tab-a" aria-controls="door-a" aria-selected="true">{{paths.a.title}}</button>
+            <button type="button" role="tab" class="seg-btn" id="tab-b" aria-controls="door-b" aria-selected="false" tabindex="-1">{{paths.b.title}}</button>
+            <button type="button" role="tab" class="seg-btn" id="tab-c" aria-controls="door-c" aria-selected="false" tabindex="-1">{{paths.c.title}}</button>
+          </div>
+          <div class="doors-body">
+            <div class="pdoor" id="door-a" role="tabpanel" aria-labelledby="tab-a" data-door="a">
+              <p class="pdoor-sub">{{paths.a.sub}}</p>
+              <p class="pick">{{paths.pickone}}</p>
+              <ul class="opts" role="list">
+                <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.a.o1}}</span><span class="opt-hint">{{paths.a.h1}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.a.o2}}</span><span class="opt-hint">{{paths.a.h2}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="a" data-single><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.a.o3}}</span><span class="opt-hint">{{paths.a.h3}}</span></button></li>
+              </ul>
+            </div>
+            <div class="pdoor" id="door-b" role="tabpanel" aria-labelledby="tab-b" data-door="b" hidden>
+              <p class="pdoor-sub">{{paths.b.sub}}</p>
+              <p class="pick">{{paths.pickany}}</p>
+              <ul class="opts" role="list">
+                <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o1}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o2}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o3}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="b"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.b.o4}}</span></button></li>
+              </ul>
+            </div>
+            <div class="pdoor" id="door-c" role="tabpanel" aria-labelledby="tab-c" data-door="c" hidden>
+              <p class="pdoor-sub">{{paths.c.sub}}</p>
+              <p class="pick">{{paths.pickany}}</p>
+              <ul class="opts" role="list">
+                <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o1}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o2}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o3}}</span></button></li>
+                <li><button type="button" class="opt" aria-pressed="false" data-group="c"><span class="tick" aria-hidden="true"></span><span class="opt-label">{{paths.c.o4}}</span></button></li>
+              </ul>
+            </div>
+            <aside class="path-panel" aria-live="polite">
+              <div class="path-top"><p class="path-title">{{paths.yours}} <span class="path-count" hidden></span></p><button type="button" class="path-reset" hidden>{{paths.reset}}</button></div>
+              <p class="path-empty">{{paths.empty}}</p>
+              <ol class="path-list"></ol>
+              <p class="path-note">{{paths.note}}</p>
+              <button type="button" class="btn btn-rust to-brief">{{paths.cta}} <span aria-hidden="true">→</span></button>
+            </aside>
+          </div>
         </div>
 
-        <div class="q">
-          <label for="f-name">{{brief.q1}} <span class="req" title="{{brief.required}}">*</span></label>
-          <input class="answer" id="f-name" name="name" data-label="{{brief.l.name}}" autocomplete="name" required placeholder="{{brief.q1.ph}}">
-        </div>
-        <div class="q">
-          <label for="f-company">{{brief.q2}}</label>
-          <div class="row2">
+        <!-- Stage 2: the brief, one question at a time -->
+        <form class="stage stage-brief brief" id="brief" novalidate hidden data-subject="{{brief.mailsubject}}" data-path="{{paths.yours}}" data-none="{{brief.nopath}}">
+          <div class="brief-top">
+            <button type="button" class="back-doors" aria-label="{{player.prev}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> {{paths.yours}}</button>
+            <span class="step-count" aria-live="polite"></span>
+          </div>
+          <div class="progress" aria-hidden="true"><i></i></div>
+          <h3 class="brief-title" id="contact-h">{{brief.title}}</h3>
+
+          <div class="step q" data-step>
+            <label for="f-name">{{brief.q1}} <span class="req" title="{{brief.required}}">*</span></label>
+            <input class="answer" id="f-name" name="name" data-label="{{brief.l.name}}" autocomplete="name" required placeholder="{{brief.q1.ph}}">
+          </div>
+          <div class="step q" data-step>
+            <label for="f-company">{{brief.q2}}</label>
             <input class="answer" id="f-company" name="company" data-label="{{brief.l.company}}" autocomplete="organization" placeholder="{{brief.q2.ph}}">
-            <select class="answer" name="sector" data-label="{{brief.l.sector}}" aria-label="{{brief.q2.sector}}">
-              <option value="">{{brief.q2.sector}}</option>
-              <option>{{sec.s1.t}}</option><option>{{sec.s2.t}}</option><option>{{sec.s3.t}}</option><option>{{sec.s4.t}}</option><option>{{brief.other}}</option>
-            </select>
+            <div class="chips chips-gap"><label class="chip"><input type="radio" data-label="{{brief.l.sector}}" name="sector" value="{{sec.s1.t}}"><span>{{sec.s1.t}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.sector}}" name="sector" value="{{sec.s2.t}}"><span>{{sec.s2.t}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.sector}}" name="sector" value="{{sec.s3.t}}"><span>{{sec.s3.t}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.sector}}" name="sector" value="{{sec.s4.t}}"><span>{{sec.s4.t}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.sector}}" name="sector" value="{{brief.other}}"><span>{{brief.other}}</span></label></div>
           </div>
-        </div>
-        <fieldset class="q">
-          <legend>{{brief.q3}}</legend>
-          <div class="chips"><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.1}}"><span>{{brief.size.1}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.2}}"><span>{{brief.size.2}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.3}}"><span>{{brief.size.3}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.4}}"><span>{{brief.size.4}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.5}}"><span>{{brief.size.5}}</span></label></div>
-        </fieldset>
-        <div class="q">
-          <label for="f-city">{{brief.q4}}</label>
-          <input class="answer" id="f-city" name="city" data-label="{{brief.l.city}}" autocomplete="address-level2" placeholder="{{brief.q4.ph}}">
-        </div>
-        <fieldset class="q">
-          <legend>{{brief.q5}}</legend>
-          <div class="chips"><label class="chip"><input type="radio" data-label="{{brief.l.ai}}" name="ai" value="{{brief.ai.1}}"><span>{{brief.ai.1}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.ai}}" name="ai" value="{{brief.ai.2}}"><span>{{brief.ai.2}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.ai}}" name="ai" value="{{brief.ai.3}}"><span>{{brief.ai.3}}</span></label></div>
-        </fieldset>
-        <div class="q q-wide">
-          <label for="f-needs">{{brief.q6}}</label>
-          <textarea class="answer" id="f-needs" name="needs" data-label="{{brief.l.needs}}" rows="5" placeholder="{{brief.q6.ph}}"></textarea>
-        </div>
-        <fieldset class="q">
-          <legend>{{brief.q7}}</legend>
-          <div class="chips"><label class="chip"><input type="radio" data-label="{{brief.l.when}}" name="when" value="{{brief.when.1}}"><span>{{brief.when.1}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.when}}" name="when" value="{{brief.when.2}}"><span>{{brief.when.2}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.when}}" name="when" value="{{brief.when.3}}"><span>{{brief.when.3}}</span></label></div>
-        </fieldset>
-        <div class="q">
-          <label for="f-email">{{brief.q8}} <span class="req" title="{{brief.required}}">*</span></label>
-          <div class="row2">
-            <input class="answer" id="f-email" name="email" data-label="{{brief.l.email}}" type="email" autocomplete="email" required placeholder="{{brief.q8.email}}">
-            <input class="answer" name="phone" data-label="{{brief.l.phone}}" type="tel" autocomplete="tel" placeholder="{{brief.q8.phone}}" aria-label="{{brief.q8.phone}}">
+          <fieldset class="step q" data-step data-auto>
+            <legend>{{brief.q3}}</legend>
+            <div class="chips"><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.1}}"><span>{{brief.size.1}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.2}}"><span>{{brief.size.2}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.3}}"><span>{{brief.size.3}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.4}}"><span>{{brief.size.4}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.size}}" name="size" value="{{brief.size.5}}"><span>{{brief.size.5}}</span></label></div>
+          </fieldset>
+          <div class="step q" data-step>
+            <label for="f-city">{{brief.q4}}</label>
+            <input class="answer" id="f-city" name="city" data-label="{{brief.l.city}}" autocomplete="address-level2" placeholder="{{brief.q4.ph}}">
           </div>
-        </div>
-        <div class="send">
-          <button class="btn btn-rust" type="submit">{{brief.send}} <span aria-hidden="true">→</span></button>
-          <p class="privacy">{{brief.privacy}}</p>
+          <fieldset class="step q" data-step data-auto>
+            <legend>{{brief.q5}}</legend>
+            <div class="chips"><label class="chip"><input type="radio" data-label="{{brief.l.ai}}" name="ai" value="{{brief.ai.1}}"><span>{{brief.ai.1}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.ai}}" name="ai" value="{{brief.ai.2}}"><span>{{brief.ai.2}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.ai}}" name="ai" value="{{brief.ai.3}}"><span>{{brief.ai.3}}</span></label></div>
+          </fieldset>
+          <div class="step q" data-step>
+            <label for="f-needs">{{brief.q6}}</label>
+            <textarea class="answer" id="f-needs" name="needs" data-label="{{brief.l.needs}}" rows="4" placeholder="{{brief.q6.ph}}"></textarea>
+          </div>
+          <fieldset class="step q" data-step data-auto>
+            <legend>{{brief.q7}}</legend>
+            <div class="chips"><label class="chip"><input type="radio" data-label="{{brief.l.when}}" name="when" value="{{brief.when.1}}"><span>{{brief.when.1}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.when}}" name="when" value="{{brief.when.2}}"><span>{{brief.when.2}}</span></label><label class="chip"><input type="radio" data-label="{{brief.l.when}}" name="when" value="{{brief.when.3}}"><span>{{brief.when.3}}</span></label></div>
+          </fieldset>
+          <div class="step q" data-step>
+            <label for="f-email">{{brief.q8}} <span class="req" title="{{brief.required}}">*</span></label>
+            <div class="row2">
+              <input class="answer" id="f-email" name="email" data-label="{{brief.l.email}}" type="email" autocomplete="email" required placeholder="{{brief.q8.email}}">
+              <input class="answer" name="phone" data-label="{{brief.l.phone}}" type="tel" autocomplete="tel" placeholder="{{brief.q8.phone}}" aria-label="{{brief.q8.phone}}">
+            </div>
+            <p class="privacy">{{brief.privacy}}</p>
+          </div>
+
           <p class="form-error" role="alert" hidden>{{brief.error}}</p>
           <p class="thanks" role="status" hidden>{{brief.thanks}}</p>
-        </div>
-      </form>
+          <div class="step-nav">
+            <button type="button" class="btn btn-quiet step-prev">{{player.prev}}</button>
+            <button type="button" class="btn btn-ink step-next">{{player.next}} <span aria-hidden="true">→</span></button>
+            <button type="submit" class="btn btn-rust step-send" hidden>{{brief.send}} <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
 
       <div class="closing">
         <p class="pilot"><strong>{{offer.pilot.title}}</strong> {{offer.pilot.text}}</p>
-        <p class="or">{{contact.or}}</p>
-        <a class="mail" href="mailto:eabha@tamenso.com?subject={{contact.mailsubject}}">eabha@tamenso.com</a>
+        <p class="mail-wrap"><span class="or">{{contact.or}}</span> <a class="mail" href="mailto:eabha@tamenso.com?subject={{contact.mailsubject}}">eabha@tamenso.com</a></p>
       </div>
     </div>
   </section>
@@ -379,6 +341,6 @@
     </div>
   </div>
 </footer>
-<script src="/script.js?v=3" defer></script>
+<script src="/script.js?v=4" defer></script>
 </body>
 </html>

@@ -139,19 +139,115 @@
     refresh();
   }
 
-  // ---------------- Brief: sent as a ready-to-send email ----------------
+  // ---------------- Cards row: arrows ----------------
+  document.querySelectorAll('.arrows').forEach(function (box) {
+    var track = document.getElementById(box.getAttribute('data-for'));
+    if (!track) return;
+    var prev = box.querySelector('.prev'), next = box.querySelector('.next');
+    var step = function () { var c = track.querySelector('.card'); return c ? c.getBoundingClientRect().width + 18 : 380; };
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    var sync = function () {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    };
+    track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  // ---------------- Doors: segmented tabs ----------------
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var selectTab = function (t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  var markTabs = function () {
+    tabs.forEach(function (t) {
+      var door = document.getElementById(t.getAttribute('aria-controls'));
+      t.classList.toggle('has-pick', !!door.querySelector('.opt[aria-pressed="true"]'));
+    });
+  };
+  document.querySelectorAll('.opt').forEach(function (o) { o.addEventListener('click', markTabs); });
+  var resetBtn2 = document.querySelector('.path-reset');
+  if (resetBtn2) resetBtn2.addEventListener('click', markTabs);
+
+  // ---------------- Brief: one question at a time ----------------
+  var studio = document.querySelector('.studio');
   var brief = document.getElementById('brief');
-  if (brief) {
-    var errBox = brief.querySelector('.form-error');
-    var thanks = brief.querySelector('.thanks');
+  if (studio && brief) {
+    var doorsStage = studio.querySelector('.stage-doors');
+    var steps = Array.prototype.slice.call(brief.querySelectorAll('[data-step]'));
+    var cur = 0;
+    var bar = brief.querySelector('.progress i');
+    var countEl = brief.querySelector('.step-count');
+    var prevB = brief.querySelector('.step-prev'), nextB = brief.querySelector('.step-next'), sendB = brief.querySelector('.step-send');
+    var errBox = brief.querySelector('.form-error'), thanks = brief.querySelector('.thanks');
+
+    var focusStep = function () {
+      var f = steps[cur].querySelector('input:not([type=radio]), textarea') || steps[cur].querySelector('input');
+      if (f && window.innerWidth > 640) f.focus({ preventScroll: true });
+    };
+    var show = function (i) {
+      cur = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach(function (s, k) { s.hidden = k !== cur; });
+      bar.style.transform = 'scaleX(' + ((cur + 1) / steps.length) + ')';
+      countEl.textContent = (cur + 1) + ' / ' + steps.length;
+      prevB.style.visibility = cur ? 'visible' : 'hidden';
+      var last = cur === steps.length - 1;
+      nextB.hidden = last; sendB.hidden = !last;
+      errBox.hidden = true;
+      focusStep();
+    };
+    var valid = function () {
+      var req = steps[cur].querySelectorAll('[required]');
+      for (var k = 0; k < req.length; k++) {
+        if (!req[k].value.trim() || !req[k].checkValidity()) { errBox.hidden = false; req[k].focus(); return false; }
+      }
+      return true;
+    };
+    var openBrief = function (scroll) {
+      doorsStage.hidden = true; brief.hidden = false; studio.setAttribute('data-stage', 'brief');
+      show(cur);
+      if (scroll) studio.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    };
+    var openDoors = function () {
+      brief.hidden = true; doorsStage.hidden = false; studio.setAttribute('data-stage', 'doors');
+    };
+    studio.querySelector('.to-brief').addEventListener('click', function () { openBrief(true); });
+    brief.querySelector('.back-doors').addEventListener('click', openDoors);
+    nextB.addEventListener('click', function () { if (valid()) show(cur + 1); });
+    prevB.addEventListener('click', function () { show(cur - 1); });
+    brief.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < steps.length - 1) { e.preventDefault(); if (valid()) show(cur + 1); }
+    });
+    steps.forEach(function (s) {
+      if (!s.hasAttribute('data-auto')) return;
+      s.addEventListener('change', function () { setTimeout(function () { if (steps[cur] === s) show(cur + 1); }, 260); });
+    });
+    // "Get in touch" links go straight to the questions
+    document.querySelectorAll('a[href="#brief"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openBrief(true); });
+    });
+    if (location.hash === '#brief') openBrief(false);
+
     brief.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = brief.elements.name, email = brief.elements.email;
-      if (!name.value.trim() || !email.value.trim() || !email.checkValidity()) {
-        errBox.hidden = false;
-        (name.value.trim() ? email : name).focus();
-        return;
-      }
+      if (!name.value.trim()) { show(0); errBox.hidden = false; return; }
+      if (!email.value.trim() || !email.checkValidity()) { errBox.hidden = false; email.focus(); return; }
       errBox.hidden = true;
       var picked = Array.prototype.map.call(document.querySelectorAll('.opt[aria-pressed="true"] .opt-label'),
         function (l) { return l.textContent; });
@@ -175,7 +271,7 @@
   }
 
   // ---------------- Reveal on scroll (once) ----------------
-  var items = document.querySelectorAll('.reveal, .timeline');
+  var items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
     return;
