@@ -1224,3 +1224,18 @@ body { background: #F7F3EC !important; }
 
 .wid-feel { color: var(--moss); }
 .w-arrow { color: var(--moss); }
+/* "Feel ready" line in the colours inside the logo's door (deep amber → warm glow) */
+.wid-feel { color: #B37033; }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .wid-feel span, .wid-feel {
+    background: linear-gradient(180deg, #A8652C 0%, #C98340 45%, #E09D52 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
+.wid-feel { display: inline-block; padding-bottom: .08em; }
+.section-head .wid-feel { display: block; width: fit-content; margin-left: auto; margin-right: auto; }
+/* Questions: each one its own white card, with breathing room */
+.faq-list { border-top: 0 !important; display: grid; gap: .75rem; }
+.qa { border: 0 !important; border-radius: 16px; padding: 0 1.6rem; box-shadow: 0 1px 2px #1E19140d, 0 10px 28px -18px #2A231C33 !important; }
+.qa-a p { padding-bottom: 1.4rem; }
+@media (max-width: 640px) { .qa { padding: 0 1.1rem; } }
