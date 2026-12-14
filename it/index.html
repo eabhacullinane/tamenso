@@ -45,7 +45,15 @@
   <nav class="nav-links" id="nav-links" aria-label="Principale">
     <a href="#rooms">Cosa faccio</a>
     <a href="#offer">Il tuo percorso</a>
-    <a href="#academy">Academy</a>
+    <div class="soon-wrap">
+      <button type="button" class="nav-soon" aria-expanded="false" aria-controls="academy-pop">Academy <span class="soon-pill">In arrivo</span></button>
+      <div class="pop" id="academy-pop" role="dialog" aria-label="Táménso Academy" hidden>
+        <p class="pop-k">Táménso Academy · lezioni gratuite, in arrivo</p>
+        <p class="pop-t">Impara Claude, nella tua lingua</p>
+        <a class="pop-a" href="mailto:eabha@tamenso.com?subject=Lezioni%20Academy">Ricevi le nuove lezioni via email <span aria-hidden="true">→</span></a>
+        <a class="pop-b" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">@tamenso.build ↗</a>
+      </div>
+    </div>
     <a href="#about">Chi sono</a>
     <a href="#brief" class="nav-cta">Contattami</a>
   </nav>
@@ -83,7 +91,6 @@
         <p class="lede">L&#x27;intelligenza artificiale, su misura per la tua impresa. Poi è tua.</p>
         <div class="ctas">
           <a class="btn btn-rust" href="#offer">Trova il tuo percorso</a>
-          <a class="link-arrow light" href="#academy">Scopri l&#x27;Academy <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <span class="paper-veil" aria-hidden="true"></span>
@@ -110,18 +117,13 @@
         <h3>Configurazione di Claude e assistente su misura</h3>
         <p>In quattro mesi analizziamo dove va il tuo tempo, configuro Claude e alcune automazioni semplici sui tuoi strumenti, poi ti passo tutto perché tu possa gestirlo in autonomia.</p>
       </li>
-      <li class="card card-stone">
-        <p class="card-tag">02 · Apre nel 2027</p>
-        <h3>Táménso Academy</h3>
-        <p>Brevi lezioni video gratuite, su Instagram e qui, in italiano, francese e inglese, per chi non viene dal mondo tech.</p>
-      </li>
       <li class="card card-moss">
-        <p class="card-tag">03 · Apre nel 2027</p>
+        <p class="card-tag">02 · Apre nel 2027</p>
         <h3>Nuovi clienti da LinkedIn, con supporto</h3>
         <p>Un supporto mensile per studi, designer e piccoli team che vogliono trovare clienti su LinkedIn senza avere un reparto commerciale.</p>
       </li>
       <li class="card card-line card-locked" id="sectors">
-        <p class="card-tag">04 · Più avanti</p>
+        <p class="card-tag">03 · Più avanti</p>
         <h3>Altre stanze</h3>
         <p>Strategia, immobiliare e design: porte che si apriranno più avanti.</p>
       </li>
@@ -139,33 +141,6 @@
         <li class="reveal"><span class="m-n">3</span><p class="m-k">Mese 3</p><h3>Trasferire</h3><p class="m-more">Ricevi guide scritte e modelli pronti, e li vediamo insieme finché non sei in grado di modificare tutto in autonomia.</p></li>
         <li class="reveal is-last"><span class="m-n">4</span><p class="m-k">Mese 4</p><h3>In autonomia</h3><p class="m-more">Gestisci tutto da solo. Una call di verifica per sistemare quello che non va, e poi sei indipendente.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- ============ 4 · ACADEMY ============ -->
-  <section class="chapter academy" id="academy" aria-labelledby="academy-h">
-    <div class="wrap academy-grid">
-      <div class="academy-head">
-        <p class="label">Táménso Academy · lezioni gratuite, in arrivo</p>
-        <h2 id="academy-h">Impara Claude, nella tua lingua</h2>
-        <p class="intro">Il materiale migliore sull&#x27;IA è in inglese e pensato per sviluppatori. La Táménso Academy lo trasforma in brevi lezioni gratuite per le piccole imprese: linguaggio semplice, compiti veri, in italiano, francese e inglese.</p>
-        <div class="ctas">
-          <a class="btn btn-ink" href="https://www.instagram.com/tamenso.build/" rel="noopener" target="_blank">Guarda su Instagram</a>
-          <a class="link-arrow" href="mailto:eabha@tamenso.com?subject=Lezioni%20Academy">Ricevi le nuove lezioni via email <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <ol class="lessons">
-        <li class="reveal"><span class="l-n">01</span><h3>Cosa l&#x27;IA può e non può fare per te</h3></li>
-        <li class="reveal"><span class="l-n">02</span><h3>Chiedere bene</h3></li>
-        <li class="reveal"><span class="l-n">03</span><h3>La conoscenza dell&#x27;azienda, in un solo posto</h3></li>
-        <li class="reveal veiled"><span class="l-n">04</span><h3>Collegare i tuoi strumenti</h3></li>
-        <li class="reveal veiled"><span class="l-n">05</span><h3>Automatizzare un&#x27;attività settimanale</h3></li>
-        <li class="reveal veiled"><span class="l-n">06</span><h3>Usare l&#x27;IA in modo responsabile</h3></li>
-      </ol>
-    </div>
-    <div class="wrap academy-foot">
-      <p><span class="soon">In arrivo</span> Ogni settimana: una cosa utile che l&#x27;IA può fare per una piccola impresa, mostrata passo dopo passo, in italiano, francese e inglese. <a class="handle" href="https://www.instagram.com/tamenso.build/" rel="me noopener" target="_blank">@tamenso.build ↗</a></p>
-      <p class="disclaimer">Costruita a partire dalla documentazione ufficiale e da fonti autorevoli, riscritta e messa alla prova per le piccole imprese. Táménso è un progetto indipendente, non affiliato ad Anthropic né da essa approvato. Claude è un marchio di Anthropic.</p>
     </div>
   </section>
 
@@ -328,7 +303,7 @@
       <p class="foot-tag">IA, ricerca clienti e siti web per le piccole imprese</p>
     </div>
     <nav class="foot-col" aria-label="Principale">
-      <a href="#rooms">Cosa faccio</a><a href="#offer">Il tuo percorso</a><a href="#academy">Academy</a><a href="#about">Chi sono</a>
+      <a href="#rooms">Cosa faccio</a><a href="#offer">Il tuo percorso</a><a href="#about">Chi sono</a>
     </nav>
     <div class="foot-col">
       <a href="mailto:eabha@tamenso.com">eabha@tamenso.com</a>
@@ -338,6 +313,7 @@
     <div class="foot-base">
       <span>© <span id="year">2026</span> Táménso · Eabha Cullinane EI · Paris</span>
       <a href="/mentions-legales.html">Note legali</a>
+      <p class="foot-note">Costruita a partire dalla documentazione ufficiale e da fonti autorevoli, riscritta e messa alla prova per le piccole imprese. Táménso è un progetto indipendente, non affiliato ad Anthropic né da essa approvato. Claude è un marchio di Anthropic.</p>
     </div>
   </div>
 </footer>
