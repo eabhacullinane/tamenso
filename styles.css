@@ -1213,3 +1213,5 @@ body.pl-open .float-cta { display: none !important; }
 }
 .w-tile { border-radius: 50% 50% 18px 18px / 5.5rem 5.5rem 18px 18px; padding-top: 4rem; }
 @media (max-width: 560px) { .w-tile { border-radius: 50% 50% 16px 16px / 4rem 4rem 16px 16px; padding-top: 3rem; } }
+.wid-feel { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); color: var(--rust); margin: .9rem 0 0; }
+.wid-feel + .wid-lede { margin-top: 1.3rem; }

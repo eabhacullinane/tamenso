@@ -276,9 +276,9 @@
   "cta.book": "Réserver un appel gratuit de 20 minutes",
   "cta.wa": "Écrivez-moi sur WhatsApp",
   "wid.eyebrow": "Ce que je fais",
-  "wid.title": "Votre entreprise, prête pour 2030.",
-  "wid.lede": "J'aide les petites entreprises à mettre l'IA au travail. Les tâches répétitives qui grignotent vos journées tournent toutes seules, et il vous reste du temps, à vous et à votre équipe, pour réfléchir, créer et vous développer.",
-  "wid.line": "Laissez à l'IA le travail ennuyeux. Je le mets en place avec vous.",
+  "wid.title": "Préparez votre entreprise pour 2030.",
+  "wid.lede": "L'IA prend en charge les tâches répétitives qui grignotent vos journées, pour que vous et votre équipe ayez du temps pour vos idées et votre croissance. Je la mets en place avec vous, étape par étape.",
+  "wid.line": "Laissez l'IA vous libérer du travail ennuyeux. Je vous aide à y arriver.",
   "wid.1.t": "Nouveaux clients",
   "wid.1.b": "Écrire aux clients potentiels un par un",
   "wid.1.a": "Des messages et des relances qui partent tout seuls. Vous répondez à ceux qui répondent.",
@@ -290,5 +290,6 @@
   "wid.3.a": "Cinq minutes pour vérifier un récapitulatif déjà prêt.",
   "wid.4.t": "E-mails",
   "wid.4.b": "40 e-mails fournisseurs",
-  "wid.4.a": "Un résumé d'une page : ce qui est en retard, ce qui a changé, ce qui attend une réponse."
+  "wid.4.a": "Un résumé d'une page : ce qui est en retard, ce qui a changé, ce qui attend une réponse.",
+  "wid.feel": "Se sentir prêts. Se sentir à jour."
 }

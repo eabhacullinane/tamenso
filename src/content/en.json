@@ -276,9 +276,9 @@
   "cta.book": "Book a free 20-minute call",
   "cta.wa": "Message me on WhatsApp",
   "wid.eyebrow": "What I do",
-  "wid.title": "Your business, ready for 2030.",
-  "wid.lede": "I help small businesses put AI to work. The recurring tasks that eat your day run on their own, so you and your team have time to think, create and grow.",
-  "wid.line": "Let AI take the boring work. I set it up with you.",
+  "wid.title": "Bring your business into 2030.",
+  "wid.lede": "AI takes over the recurring tasks that eat your day, so you and your team have time for ideas and growth. I set it up with you, step by step.",
+  "wid.line": "Let AI free you from the boring work. Let me help you with that.",
   "wid.1.t": "New clients",
   "wid.1.b": "Writing to potential clients one by one",
   "wid.1.a": "Messages and follow-ups that go out on their own. You reply to the people who answer.",
@@ -290,5 +290,6 @@
   "wid.3.a": "Five minutes checking a summary that's already prepared.",
   "wid.4.t": "Emails",
   "wid.4.b": "40 supplier emails",
-  "wid.4.a": "A one-page summary of what's late, what changed and what needs an answer."
+  "wid.4.a": "A one-page summary of what's late, what changed and what needs an answer.",
+  "wid.feel": "Feel ready. Feel up to date."
 }

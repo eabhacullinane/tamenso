@@ -276,9 +276,9 @@
   "cta.book": "Prenota una chiamata gratuita di 20 minuti",
   "cta.wa": "Scrivimi su WhatsApp",
   "wid.eyebrow": "Cosa faccio",
-  "wid.title": "La tua impresa, pronta per il 2030.",
-  "wid.lede": "Aiuto le piccole imprese a mettere l'intelligenza artificiale al lavoro. Le attività ripetitive che ti rubano la giornata vanno avanti da sole, e a te e al tuo team resta il tempo per pensare, creare e crescere.",
-  "wid.line": "Lascia all'IA il lavoro noioso. Lo impostiamo insieme.",
+  "wid.title": "Porta la tua impresa nel 2030.",
+  "wid.lede": "L'intelligenza artificiale si occupa delle attività ripetitive che ti rubano la giornata, così a te e al tuo team resta tempo per le idee e per crescere. La imposto con te, passo dopo passo.",
+  "wid.line": "Lascia che l'IA ti liberi dal lavoro noioso. Ti aiuto io.",
   "wid.1.t": "Nuovi clienti",
   "wid.1.b": "Scrivere ai potenziali clienti uno per uno",
   "wid.1.a": "Messaggi e solleciti che partono da soli. Tu rispondi a chi risponde.",
@@ -290,5 +290,6 @@
   "wid.3.a": "Cinque minuti per controllare un riepilogo già pronto.",
   "wid.4.t": "Email",
   "wid.4.b": "40 email dei fornitori",
-  "wid.4.a": "Un riassunto di una pagina: cosa è in ritardo, cosa è cambiato, cosa richiede risposta."
+  "wid.4.a": "Un riassunto di una pagina: cosa è in ritardo, cosa è cambiato, cosa richiede risposta.",
+  "wid.feel": "Sentirsi pronti. Sentirsi al passo con i tempi."
 }
