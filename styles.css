@@ -1253,3 +1253,11 @@ body { background: #F7F3EC !important; }
 .hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 140px; z-index: 1; pointer-events: none;
   background: linear-gradient(#0D090600, #2A231C40 35%, #CDBFA6c0 72%, var(--stone)); }
 .hero .scroll-cue { z-index: 2; }
+/* What I do tiles: title, "Without AI", arrow and "With AI" line up across all four cards,
+   even when one title runs to two lines (rows are shared through subgrid) */
+.w-tile h3 { min-height: 2.4em; display: flex; align-items: flex-end; justify-content: center; }
+@supports (grid-template-rows: subgrid) {
+  .w-tile { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .w-tile h3 { min-height: 0; }
+  .w-tile .w-b { align-self: start; }
+}
